@@ -1,0 +1,25 @@
+{
+  "name": "ctrl-s-ui-mcp",
+  "version": "0.1.3",
+  "description": "Ctrl+S UI — Free MCP stdio server exposing 10 clean dual-theme UI components (Product & Editorial), tokens and design rules (5 Free / 5 Pro). Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "ctrl-s-ui-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "registry.json",
+    "README.md",
+    "test/smoke-free.mjs"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/smoke-free.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "private": true,
+  "license": "MIT"
+}

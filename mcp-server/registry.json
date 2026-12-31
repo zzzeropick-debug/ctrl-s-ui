@@ -1,8 +1,8 @@
 {
   "name": "ctrl-s-ui",
   "displayName": "Ctrl+S UI",
-  "version": "0.1.3",
-  "stage": "free-tier-v0.1.3",
+  "version": "0.2.0",
+  "stage": "free-tier-v0.2.0",
   "license": "MIT for the free-tier code and docs (see LICENSE; Pro components and bundled fonts are not covered)",
   "tagline": "Clean Dual-Theme UI Components + Free MCP Server",
   "taglineKo": "깔끔한 듀얼 테마 UI 컴포넌트 + 무료 MCP 서버",
@@ -563,5 +563,3202 @@
         "reactTailwindKo": "// Ctrl+S UI · 10 Skeleton → Reveal Toggle Card · {{THEME_LABEL}}\n// React 18+ + Tailwind CSS v3+ (arbitrary values). Token CSS is scoped to [data-cs-theme][data-cs-mode]; shadows use inline style={{ boxShadow: \"var(--cs-shadow)\" }} (or --cs-shadow-lift) because Tailwind v3 treats a shadow utility that holds a CSS variable as a shadow colour.\n// Sample copy: Korean demo strings. Switch the preview to English or call get_component with lang:\"en\" for the English sample.\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nconst TOKENS = `\n[data-cs-theme=\"{{THEME}}\"][data-cs-mode=\"{{MODE}}\"] {\n{{TOKENS}}\n}\n@media (prefers-reduced-motion: reduce) {\n  [data-cs-theme=\"{{THEME}}\"], [data-cs-theme=\"{{THEME}}\"] *, [data-cs-theme=\"{{THEME}}\"] *::before, [data-cs-theme=\"{{THEME}}\"] *::after {\n    animation-duration: .01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n`;\n\nexport function SkeletonReveal() {\n  const [loading, setLoading] = useState(true);\n  const timer = useRef<number | null>(null);\n\n  const replay = useCallback(() => {\n    if (timer.current) window.clearTimeout(timer.current);\n    setLoading(true);\n    timer.current = window.setTimeout(() => setLoading(false), 1100);\n  }, []);\n\n  useEffect(() => {\n    replay();\n    return () => { if (timer.current) window.clearTimeout(timer.current); };\n  }, [replay]);\n\n  const sk = \"animate-pulse motion-reduce:animate-none rounded-[var(--cs-radius-sm)] bg-[var(--cs-surface-2)]\";\n\n  return (\n    <>\n      <style>{TOKENS}</style>\n      <div data-cs-theme=\"{{THEME}}\" data-cs-mode=\"{{MODE}}\" className=\"flex flex-col gap-3 text-[var(--cs-ink)]\">\n        <div className=\"flex items-center gap-3\">\n          <button\n            type=\"button\"\n            onClick={replay}\n            disabled={loading}\n            className=\"h-9 rounded-[var(--cs-radius)] border border-[var(--cs-line-strong)] px-3.5 text-[12.5px] font-semibold disabled:opacity-40\"\n          >\n            다시 불러오기\n          </button>\n          <span aria-live=\"polite\" className=\"text-[12px] text-[var(--cs-ink-3)]\">\n            {loading ? \"불러오는 중…\" : \"방금 업데이트됨\"}\n          </span>\n        </div>\n\n        <article\n          aria-busy={loading}\n          className=\"overflow-hidden rounded-[var(--cs-radius-lg)] border border-[var(--cs-line)] bg-[var(--cs-surface)]\"\n          style={{ boxShadow: \"var(--cs-shadow)\" }}\n        >\n          {loading ? (\n            <div aria-hidden className=\"grid gap-3 p-5\">\n              <div className={sk + \" h-9 w-9 rounded-full\"} />\n              <div className={sk + \" h-[11px] w-[38%]\"} />\n              <div className={sk + \" h-[18px] w-[72%]\"} />\n              <div className={sk + \" h-[120px] w-full rounded-[var(--cs-radius)]\"} />\n              <div className={sk + \" h-[11px] w-[92%]\"} />\n              <div className={sk + \" h-[11px] w-[66%]\"} />\n            </div>\n          ) : (\n            <div className=\"p-5\">\n              <div className=\"flex items-center gap-2.5\">\n                <span className=\"grid h-9 w-9 place-items-center rounded-full border border-[var(--cs-line)] bg-[var(--cs-surface-2)] text-xs font-bold\">윤</span>\n                <div>\n                  <div className=\"text-[13px] font-semibold\">윤서진</div>\n                  <div className=\"text-[11.5px] text-[var(--cs-ink-3)]\">2일 전</div>\n                </div>\n              </div>\n              <h3 className=\"mt-3.5 text-[17px] font-bold leading-snug tracking-[-0.025em]\">주말에 만든 온보딩 카드 정리</h3>\n              <p className=\"mt-2 text-[13px] leading-relaxed text-[var(--cs-ink-2)]\">\n                첫 화면에서 설명을 세 줄로 줄이고, 다음 행동 버튼을 하나만 남겼더니 이탈이 눈에 띄게 줄었어요. 스켈레톤은 콘텐츠와 같은 크기로 맞춰 두는 게 핵심이었습니다.\n              </p>\n              <div className=\"mt-3.5 flex flex-wrap gap-1.5\">\n                {[\"온보딩\", \"카드 UI\", \"3분 읽기\"].map((t) => (\n                  <span key={t} className=\"rounded-[var(--cs-radius-sm)] border border-[var(--cs-line)] px-2 py-0.5 text-[11.5px] text-[var(--cs-ink-2)]\">{t}</span>\n                ))}\n              </div>\n            </div>\n          )}\n        </article>\n      </div>\n    </>\n  );\n}\n"
       }
     }
-  ]
+  ],
+  "industryPresets": [
+    {
+      "id": "fintech",
+      "name": "Fintech & Finance",
+      "nameKo": "핀테크 · 금융",
+      "keywords": [
+        "fintech",
+        "finance",
+        "banking",
+        "payments",
+        "wallet",
+        "lending",
+        "investing",
+        "금융",
+        "핀테크",
+        "송금",
+        "결제",
+        "자산"
+      ],
+      "theme": "product",
+      "themeReason": "Clean Product UI: soft layered surfaces, 10–16px radii and one whisper-thin shadow make balance and transfer screens feel calm and trustworthy.",
+      "themeReasonKo": "클린 프로덕트 UI: 잔고·송금 화면이 차분하고 믿음직하게 읽히도록 부드러운 표면, 10–16px 모서리, 아주 얇은 그림자 하나만 씁니다.",
+      "accentName": "Trust Blue",
+      "accentNameKo": "트러스트 블루",
+      "palette": {
+        "accent": "#3182F6",
+        "accentDark": "#4C91FF",
+        "cta": "#2563EB",
+        "paper": "#F2F4F7",
+        "ink": "#191F28",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 740–770, -0.02em tracking",
+        "Body: 14–15px / 1.55, amounts right-aligned",
+        "Numbers: tabular numerals on every figure"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 740–770, 자간 -0.02em",
+        "본문: 14–15px / 1.55, 금액은 오른쪽 정렬",
+        "숫자: 모든 금액에 고정폭 숫자(tabular-nums)"
+      ],
+      "components": [
+        "metric-sparkline",
+        "billing-toggle",
+        "smart-input",
+        "confirm-sheet",
+        "toast-stack"
+      ],
+      "antiPatterns": [
+        "No purple-to-pink AI gradients on money screens — they read as hype, not custody.",
+        "No spring bounce or confetti on a balance change; motion stays under 260ms and eases out.",
+        "No grey-on-grey amounts: every figure keeps 4.5:1 contrast or better.",
+        "No pre-ticked consent switch or hidden fee inside the confirm sheet.",
+        "No decorative illustration inside a data card — the number is the hero."
+      ],
+      "antiPatternsKo": [
+        "잔고·송금 화면에 보라→분홍 AI 그라데이션 금지 — 신뢰가 아니라 과장으로 읽힙니다.",
+        "숫자가 바뀔 때 튀는 스프링·색종이 효과 금지. 모션은 260ms 이내, 감속만 씁니다.",
+        "금액을 회색 위 회색으로 두지 않습니다. 모든 숫자는 대비 4.5:1 이상.",
+        "확인 시트 안에 미리 켜진 동의 스위치나 숨은 수수료 금지.",
+        "데이터 카드 안 장식 일러스트 금지 — 숫자가 주인공입니다."
+      ]
+    },
+    {
+      "id": "beauty-commerce",
+      "name": "Beauty & Commerce",
+      "nameKo": "뷰티 · 커머스",
+      "keywords": [
+        "beauty",
+        "commerce",
+        "shop",
+        "store",
+        "cosmetics",
+        "skincare",
+        "fashion",
+        "뷰티",
+        "커머스",
+        "쇼핑몰",
+        "화장품",
+        "스킨케어"
+      ],
+      "theme": "product",
+      "themeReason": "Clean Product UI: white product surfaces, 16px card radii and one deep-rose accent keep the photo as the hero and the price easy to scan.",
+      "themeReasonKo": "클린 프로덕트 UI: 흰 제품 표면과 16px 카드 모서리, 딥 로즈 액센트 하나로 사진을 주인공으로 두고 가격은 한눈에 읽히게 합니다.",
+      "accentName": "Petal Rose",
+      "accentNameKo": "페탈 로즈",
+      "palette": {
+        "accent": "#D6336C",
+        "accentDark": "#F06595",
+        "cta": "#C2255C",
+        "paper": "#FFF8F9",
+        "ink": "#231A1E",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 760, -0.02em tracking",
+        "Body: 14px / 1.62, never below 12px",
+        "Prices: tabular numerals beside the discount"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 760, 자간 -0.02em",
+        "본문: 14px / 1.62, 12px 미만 금지",
+        "가격: 할인율 옆에 고정폭 숫자"
+      ],
+      "components": [
+        "billing-toggle",
+        "smart-input",
+        "skeleton-reveal",
+        "segmented-tabs",
+        "toast-stack"
+      ],
+      "antiPatterns": [
+        "No neon purple gradient or sparkle overlay on product photos.",
+        "No ingredient or how-to copy under 12px — body text stays at 14px or more.",
+        "No more than one badge per card; stacked sale / best / new stickers read as spam.",
+        "No fake countdown timers or 'only 1 left' pressure copy you cannot back up.",
+        "No heavy drop shadow over a photo — a 1px hairline and spacing do the job."
+      ],
+      "antiPatternsKo": [
+        "제품 사진 위에 네온 보라 그라데이션이나 반짝임 오버레이 금지.",
+        "성분·사용법을 12px 미만으로 쓰지 않습니다. 본문은 14px 이상.",
+        "카드당 배지는 하나까지. 세일·베스트·신상 스티커가 겹치면 스팸으로 보입니다.",
+        "근거 없는 카운트다운 타이머나 '품절 임박' 압박 문구 금지.",
+        "사진 위에 진한 그림자 금지 — 1px 헤어라인과 여백이면 충분합니다."
+      ]
+    },
+    {
+      "id": "b2b-saas",
+      "name": "B2B SaaS & Dashboards",
+      "nameKo": "B2B SaaS · 대시보드",
+      "keywords": [
+        "saas",
+        "b2b",
+        "dashboard",
+        "admin",
+        "crm",
+        "analytics",
+        "workflow",
+        "대시보드",
+        "관리자",
+        "업무",
+        "협업"
+      ],
+      "theme": "product",
+      "themeReason": "Clean Product UI: consistent 10–16px radii and layered neutrals keep dense tables, filters and side sheets readable at 100% zoom.",
+      "themeReasonKo": "클린 프로덕트 UI: 일관된 10–16px 모서리와 층진 뉴트럴이 빽빽한 표·필터·사이드 시트를 100% 배율에서도 읽히게 지킵니다.",
+      "accentName": "Product Blue",
+      "accentNameKo": "프로덕트 블루",
+      "palette": {
+        "accent": "#3182F6",
+        "accentDark": "#4C91FF",
+        "cta": "#2563EB",
+        "paper": "#F2F4F7",
+        "ink": "#191F28",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 700–740, compact headings",
+        "Body: 13.5–15px / 1.55, no reading text under 12px",
+        "Keys and IDs: Ctrl+S Mono micro-labels"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 700–740, 압축된 제목",
+        "본문: 13.5–15px / 1.55, 읽는 글은 12px 미만 금지",
+        "키·ID: Ctrl+S Mono 마이크로 라벨"
+      ],
+      "components": [
+        "command-palette",
+        "kanban-card",
+        "segmented-tabs",
+        "toast-stack",
+        "skeleton-reveal"
+      ],
+      "antiPatterns": [
+        "No consumer-style gradients or emoji icons in dense work tables.",
+        "No rounded card nested inside a rounded card — use hairlines and layered surfaces.",
+        "No destructive action behind a toast alone; confirm it in a side sheet.",
+        "No keyboard shortcut that exists only in a tooltip — show a visible trigger.",
+        "No skeleton block that changes size when the real content arrives."
+      ],
+      "antiPatternsKo": [
+        "빽빽한 업무 표에 소비자용 그라데이션이나 이모지 아이콘 금지.",
+        "둥근 카드 안에 둥근 카드 금지 — 헤어라인과 층진 표면으로 나눕니다.",
+        "파괴적인 동작을 토스트 하나로 끝내지 않습니다. 확인 시트로 한 번 더.",
+        "툴팁에만 있는 단축키 금지 — 누를 수 있는 버튼을 같이 보여 줍니다.",
+        "실제 콘텐츠가 들어올 때 크기가 바뀌는 스켈레톤 금지."
+      ]
+    },
+    {
+      "id": "portfolio-editorial",
+      "name": "Portfolio & Editorial",
+      "nameKo": "포트폴리오 · 에디토리얼",
+      "keywords": [
+        "portfolio",
+        "editorial",
+        "magazine",
+        "blog",
+        "agency",
+        "studio",
+        "designer",
+        "포트폴리오",
+        "에디토리얼",
+        "매거진",
+        "블로그",
+        "스튜디오"
+      ],
+      "theme": "swiss",
+      "themeReason": "Editorial Monotone: 1px hairlines, 0–4px radii, zero shadows and one royal-blue accent let typography and whitespace carry the hierarchy.",
+      "themeReasonKo": "에디토리얼 모노톤: 1px 헤어라인, 0–4px 모서리, 그림자 0, 로열 블루 액센트 하나로 활자와 여백이 위계를 만듭니다.",
+      "accentName": "Royal Blue",
+      "accentNameKo": "로열 블루",
+      "palette": {
+        "accent": "#2563EB",
+        "accentDark": "#6A96FF",
+        "cta": "#2563EB",
+        "paper": "#F6F6F4",
+        "ink": "#111111",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 760–800, clamp 40–74px, -0.022em",
+        "Body: 15–16.5px / 1.66, measure 65 characters or less",
+        "Labels: Ctrl+S Mono 10–11px uppercase kickers"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 760–800, clamp 40–74px, 자간 -0.022em",
+        "본문: 15–16.5px / 1.66, 한 줄 65자 이내",
+        "라벨: Ctrl+S Mono 10–11px 대문자 킥커"
+      ],
+      "components": [
+        "segmented-tabs",
+        "skeleton-reveal",
+        "metric-sparkline",
+        "toast-stack",
+        "confirm-sheet"
+      ],
+      "antiPatterns": [
+        "No drop shadows, glass blur or 16px pill buttons in the Editorial voice.",
+        "No second accent colour — one royal blue, nothing else.",
+        "No centred paragraph longer than three lines; keep the measure under 65 characters.",
+        "No auto-playing carousel or scroll-jacking on case study pages.",
+        "No 11px caption text used as reading copy."
+      ],
+      "antiPatternsKo": [
+        "에디토리얼 화법에 그림자, 유리 블러, 16px 알약 버튼 금지.",
+        "두 번째 액센트 색 금지 — 로열 블루 하나만.",
+        "세 줄을 넘는 가운데 정렬 문단 금지. 한 줄은 65자 이내.",
+        "케이스 스터디 페이지의 자동 캐러셀·스크롤 가로채기 금지.",
+        "11px 캡션을 읽는 본문으로 쓰지 않습니다."
+      ]
+    },
+    {
+      "id": "wellness-lifestyle",
+      "name": "Wellness & Lifestyle",
+      "nameKo": "웰니스 · 라이프스타일",
+      "keywords": [
+        "wellness",
+        "lifestyle",
+        "health",
+        "fitness",
+        "habit",
+        "meditation",
+        "food",
+        "웰니스",
+        "라이프스타일",
+        "건강",
+        "습관",
+        "명상"
+      ],
+      "theme": "product",
+      "themeReason": "Clean Product UI in light mode: generous spacing, a sage-green status colour and rounded 16px cards feel calm without the spa cliché.",
+      "themeReasonKo": "클린 프로덕트 UI 라이트 모드: 넉넉한 여백과 세이지 그린 상태색, 16px 둥근 카드로 스파 클리셰 없이 차분하게 갑니다.",
+      "accentName": "Sage",
+      "accentNameKo": "세이지 그린",
+      "palette": {
+        "accent": "#0E7A4B",
+        "accentDark": "#4CB782",
+        "cta": "#0B6B41",
+        "paper": "#F5F7F4",
+        "ink": "#1B2320",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 720–760, relaxed -0.01em tracking",
+        "Body: 15px / 1.65, sentence case only",
+        "Helper copy: 12.5px in ink-3 on surface"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 720–760, 여유 있는 자간 -0.01em",
+        "본문: 15px / 1.65, 문장체만",
+        "도움말: 12.5px, 표면 위 ink-3"
+      ],
+      "components": [
+        "chat-bubbles",
+        "skeleton-reveal",
+        "smart-input",
+        "segmented-tabs",
+        "toast-stack"
+      ],
+      "antiPatterns": [
+        "No 'calm' purple-blue gradient over a meditation photo.",
+        "No all-caps paragraphs or wide letter-spacing on body copy.",
+        "No alarm red for ordinary states — reserve it for real errors.",
+        "No glassmorphism blur behind text; it drops contrast below 4.5:1.",
+        "No auto-rotating testimonial carousel."
+      ],
+      "antiPatternsKo": [
+        "명상 사진 위에 '차분한' 보라·파랑 그라데이션 금지.",
+        "본문을 전부 대문자로 쓰거나 자간을 넓히지 않습니다.",
+        "평범한 상태에 경고 빨강 금지 — 진짜 오류에만 씁니다.",
+        "글자 뒤 유리 블러 금지. 대비가 4.5:1 아래로 떨어집니다.",
+        "자동으로 넘어가는 후기 캐러셀 금지."
+      ]
+    },
+    {
+      "id": "developer-tooling",
+      "name": "Developer Tooling & Docs",
+      "nameKo": "개발자 도구 · 문서",
+      "keywords": [
+        "developer",
+        "devtool",
+        "docs",
+        "api",
+        "cli",
+        "sdk",
+        "code",
+        "documentation",
+        "개발자",
+        "문서",
+        "API",
+        "CLI",
+        "코드"
+      ],
+      "theme": "swiss",
+      "themeReason": "Editorial Monotone: monospace micro-labels, hairline dividers and zero shadows read like a well-set reference manual in light or dark.",
+      "themeReasonKo": "에디토리얼 모노톤: 모노스페이스 라벨, 헤어라인 구분선, 그림자 0이 라이트·다크 모두에서 잘 조판된 레퍼런스 매뉴얼처럼 읽힙니다.",
+      "accentName": "Royal Blue",
+      "accentNameKo": "로열 블루",
+      "palette": {
+        "accent": "#2563EB",
+        "accentDark": "#6A96FF",
+        "cta": "#2563EB",
+        "paper": "#F6F6F4",
+        "ink": "#111111",
+        "positive": "#0E7A4B",
+        "danger": "#BF2E17"
+      },
+      "typography": [
+        "Display: Ctrl+S Sans 700–760, Ctrl+S Mono for code, keys and IDs",
+        "Body: 13–15px / 1.6, code blocks 12px or more",
+        "Kickers: 10.5px mono, 0.1em tracking"
+      ],
+      "typographyKo": [
+        "제목: Ctrl+S Sans 700–760, 코드·키·ID는 Ctrl+S Mono",
+        "본문: 13–15px / 1.6, 코드 블록은 12px 이상",
+        "킥커: 10.5px 모노, 자간 0.1em"
+      ],
+      "components": [
+        "command-palette",
+        "toast-stack",
+        "segmented-tabs",
+        "skeleton-reveal",
+        "smart-input"
+      ],
+      "antiPatterns": [
+        "No marketing gradient hero inside reference docs.",
+        "No emoji as interface icons in code panels — use 1.5px stroke SVG.",
+        "No dim grey on near-black for code comments; keep 4.5:1 or better.",
+        "No spinner without a status line — say what is loading.",
+        "No 10px body text to squeeze more lines on screen."
+      ],
+      "antiPatternsKo": [
+        "레퍼런스 문서 안에 마케팅용 그라데이션 히어로 금지.",
+        "코드 패널 아이콘에 이모지 금지 — 1.5px 스트로크 SVG를 씁니다.",
+        "검정 위 어두운 회색 주석 금지. 대비 4.5:1 이상.",
+        "상태 문장 없는 스피너 금지 — 무엇을 불러오는지 적습니다.",
+        "줄을 더 넣으려고 본문을 10px로 줄이지 않습니다."
+      ]
+    }
+  ],
+  "tokensCss": "/* Ctrl+S UI v0.2.0 · tokens.css\n * Load this file once in your app, then pull React snippets with includeTokens: false.\n * Selectors: [data-cs-theme=\"product\"|\"swiss\"][data-cs-mode=\"light\"|\"dark\"] · :root defaults to product / light.\n * 37 tokens per block · 4 blocks (2 themes × 2 modes) · plain CSS, no imports, no external URLs.\n */\n\n:root,\n[data-cs-theme=\"product\"][data-cs-mode=\"light\"] {\n  --cs-paper: #F2F4F7;\n  --cs-surface: #FFFFFF;\n  --cs-surface-2: #F1F4F8;\n  --cs-surface-3: #E6EAF0;\n  --cs-ink: #191F28;\n  --cs-ink-2: #4E5968;\n  --cs-ink-3: #646E7C;\n  --cs-line: #E3E7EC;\n  --cs-line-strong: #CBD2DB;\n  --cs-field-border: #7C8797;\n  --cs-accent: #3182F6;\n  --cs-accent-ink: #FFFFFF;\n  --cs-cta-bg: #2563EB;\n  --cs-accent-soft: #E7F1FF;\n  --cs-accent-text: #1D4ED8;\n  --cs-ok: #087A4D;\n  --cs-ok-soft: #E3F5ED;\n  --cs-warn: #A96504;\n  --cs-warn-soft: #FAF0DF;\n  --cs-danger: #CE343A;\n  --cs-danger-soft: #FDECEC;\n  --cs-inverse: #191F28;\n  --cs-inverse-ink: #FFFFFF;\n  --cs-overlay: rgba(16,24,40,.38);\n  --cs-radius-sm: 10px;\n  --cs-radius: 12px;\n  --cs-radius-lg: 16px;\n  --cs-radius-pill: 999px;\n  --cs-border: 1px;\n  --cs-shadow: 0 1px 2px rgba(0,0,0,.04);\n  --cs-shadow-lift: 0 8px 24px rgba(16,24,40,.10), 0 1px 2px rgba(0,0,0,.04);\n  --cs-ease: cubic-bezier(.22,1,.36,1);\n  --cs-dur: 260ms;\n  --cs-dur-fast: 140ms;\n  --cs-dur-slow: 420ms;\n  --cs-font: 'Ctrl+S Sans','Ctrl+S Sans KR','Inter Variable','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;\n  --cs-font-mono: ui-monospace,'SF Mono',Menlo,Consolas,monospace;\n}\n\n[data-cs-theme=\"product\"][data-cs-mode=\"dark\"] {\n  --cs-paper: #0C0E12;\n  --cs-surface: #14171C;\n  --cs-surface-2: #1B1F25;\n  --cs-surface-3: #262B33;\n  --cs-ink: #F1F3F5;\n  --cs-ink-2: #A7B0BC;\n  --cs-ink-3: #808B99;\n  --cs-line: #232830;\n  --cs-line-strong: #363D48;\n  --cs-field-border: #606C7D;\n  --cs-accent: #4C91FF;\n  --cs-accent-ink: #05101F;\n  --cs-cta-bg: #4C91FF;\n  --cs-accent-soft: #15263F;\n  --cs-accent-text: #4C91FF;\n  --cs-ok: #37C08A;\n  --cs-ok-soft: #10261E;\n  --cs-warn: #E2A54A;\n  --cs-warn-soft: #2A2012;\n  --cs-danger: #F0636A;\n  --cs-danger-soft: #2C1518;\n  --cs-inverse: #2E3540;\n  --cs-inverse-ink: #F1F3F5;\n  --cs-overlay: rgba(4,6,10,.66);\n  --cs-radius-sm: 10px;\n  --cs-radius: 12px;\n  --cs-radius-lg: 16px;\n  --cs-radius-pill: 999px;\n  --cs-border: 1px;\n  --cs-shadow: 0 1px 2px rgba(0,0,0,.35);\n  --cs-shadow-lift: 0 12px 32px rgba(0,0,0,.5);\n  --cs-ease: cubic-bezier(.22,1,.36,1);\n  --cs-dur: 260ms;\n  --cs-dur-fast: 140ms;\n  --cs-dur-slow: 420ms;\n  --cs-font: 'Ctrl+S Sans','Ctrl+S Sans KR','Inter Variable','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;\n  --cs-font-mono: ui-monospace,'SF Mono',Menlo,Consolas,monospace;\n}\n\n[data-cs-theme=\"swiss\"][data-cs-mode=\"light\"] {\n  --cs-paper: #F6F6F4;\n  --cs-surface: #FFFFFF;\n  --cs-surface-2: #EFEFEA;\n  --cs-surface-3: #E3E2DC;\n  --cs-ink: #111111;\n  --cs-ink-2: #4E4E49;\n  --cs-ink-3: #64645D;\n  --cs-line: #D9D8D1;\n  --cs-line-strong: #111111;\n  --cs-field-border: #111111;\n  --cs-accent: #2563EB;\n  --cs-accent-ink: #FFFFFF;\n  --cs-cta-bg: #2563EB;\n  --cs-accent-soft: #E8EEFC;\n  --cs-accent-text: #1D4ED8;\n  --cs-ok: #0E7A4B;\n  --cs-ok-soft: #E2F1E9;\n  --cs-warn: #94590A;\n  --cs-warn-soft: #F7EEDC;\n  --cs-danger: #BF2E17;\n  --cs-danger-soft: #FAE8E4;\n  --cs-inverse: #111111;\n  --cs-inverse-ink: #F6F6F4;\n  --cs-overlay: rgba(17,17,17,.34);\n  --cs-radius-sm: 0px;\n  --cs-radius: 2px;\n  --cs-radius-lg: 4px;\n  --cs-radius-pill: 2px;\n  --cs-border: 1px;\n  --cs-shadow: none;\n  --cs-shadow-lift: none;\n  --cs-ease: cubic-bezier(.2,.7,.2,1);\n  --cs-dur: 180ms;\n  --cs-dur-fast: 110ms;\n  --cs-dur-slow: 300ms;\n  --cs-font: 'Ctrl+S Sans','Ctrl+S Sans KR','Inter Variable','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;\n  --cs-font-mono: ui-monospace,'SF Mono',Menlo,Consolas,monospace;\n}\n\n[data-cs-theme=\"swiss\"][data-cs-mode=\"dark\"] {\n  --cs-paper: #0E0E0D;\n  --cs-surface: #151514;\n  --cs-surface-2: #1C1C1A;\n  --cs-surface-3: #282824;\n  --cs-ink: #F1F0EA;\n  --cs-ink-2: #A7A69F;\n  --cs-ink-3: #86857D;\n  --cs-line: #2B2B27;\n  --cs-line-strong: #F1F0EA;\n  --cs-field-border: #F1F0EA;\n  --cs-accent: #6A96FF;\n  --cs-accent-ink: #07101F;\n  --cs-cta-bg: #6A96FF;\n  --cs-accent-soft: #18243D;\n  --cs-accent-text: #6A96FF;\n  --cs-ok: #4FC08C;\n  --cs-ok-soft: #12291F;\n  --cs-warn: #E0A44D;\n  --cs-warn-soft: #2A2113;\n  --cs-danger: #F27C64;\n  --cs-danger-soft: #301813;\n  --cs-inverse: #F1F0EA;\n  --cs-inverse-ink: #0E0E0D;\n  --cs-overlay: rgba(0,0,0,.62);\n  --cs-radius-sm: 0px;\n  --cs-radius: 2px;\n  --cs-radius-lg: 4px;\n  --cs-radius-pill: 2px;\n  --cs-border: 1px;\n  --cs-shadow: none;\n  --cs-shadow-lift: none;\n  --cs-ease: cubic-bezier(.2,.7,.2,1);\n  --cs-dur: 180ms;\n  --cs-dur-fast: 110ms;\n  --cs-dur-slow: 300ms;\n  --cs-font: 'Ctrl+S Sans','Ctrl+S Sans KR','Inter Variable','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;\n  --cs-font-mono: ui-monospace,'SF Mono',Menlo,Consolas,monospace;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  [data-cs-theme], [data-cs-theme] *, [data-cs-theme] *::before, [data-cs-theme] *::after {\n    animation-duration: .01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n",
+  "tokensDtcg": {
+    "$description": "Ctrl+S UI v0.2.0 design tokens · W3C Design Tokens Community Group (DTCG) format · 3 layers: primitive → semantic → component · 2 themes (product, swiss) × 2 modes (light, dark).",
+    "$extensions": {
+      "com.ctrlsui.tokens": {
+        "version": "0.2.0",
+        "themes": [
+          "product",
+          "swiss"
+        ],
+        "modes": [
+          "light",
+          "dark"
+        ],
+        "tokensPerBlock": 37,
+        "source": "Generated from tools/registry_meta.json by tools/build_registry.py"
+      }
+    },
+    "primitive": {
+      "$description": "Layer 1 · Primitive — raw values only (no roles). Ctrl+S UI v0.2.0.",
+      "color": {
+        "blue-900": {
+          "$type": "color",
+          "$value": "#05101F",
+          "$description": "Primitive palette step · #05101F"
+        },
+        "blue-900-c": {
+          "$type": "color",
+          "$value": "#07101F",
+          "$description": "Primitive palette step · #07101F"
+        },
+        "green-700": {
+          "$type": "color",
+          "$value": "#087A4D",
+          "$description": "Primitive palette step · #087A4D"
+        },
+        "neutral-900": {
+          "$type": "color",
+          "$value": "#0C0E12",
+          "$description": "Primitive palette step · #0C0E12"
+        },
+        "neutral-900-c": {
+          "$type": "color",
+          "$value": "#0E0E0D",
+          "$description": "Primitive palette step · #0E0E0D"
+        },
+        "green-700-c": {
+          "$type": "color",
+          "$value": "#0E7A4B",
+          "$description": "Primitive palette step · #0E7A4B"
+        },
+        "green-900": {
+          "$type": "color",
+          "$value": "#10261E",
+          "$description": "Primitive palette step · #10261E"
+        },
+        "neutral-900-d": {
+          "$type": "color",
+          "$value": "#111111",
+          "$description": "Primitive palette step · #111111"
+        },
+        "green-900-c": {
+          "$type": "color",
+          "$value": "#12291F",
+          "$description": "Primitive palette step · #12291F"
+        },
+        "neutral-900-e": {
+          "$type": "color",
+          "$value": "#14171C",
+          "$description": "Primitive palette step · #14171C"
+        },
+        "neutral-900-f": {
+          "$type": "color",
+          "$value": "#151514",
+          "$description": "Primitive palette step · #151514"
+        },
+        "blue-800": {
+          "$type": "color",
+          "$value": "#15263F",
+          "$description": "Primitive palette step · #15263F"
+        },
+        "blue-800-c": {
+          "$type": "color",
+          "$value": "#18243D",
+          "$description": "Primitive palette step · #18243D"
+        },
+        "neutral-900-g": {
+          "$type": "color",
+          "$value": "#191F28",
+          "$description": "Primitive palette step · #191F28"
+        },
+        "neutral-900-h": {
+          "$type": "color",
+          "$value": "#1B1F25",
+          "$description": "Primitive palette step · #1B1F25"
+        },
+        "neutral-900-i": {
+          "$type": "color",
+          "$value": "#1C1C1A",
+          "$description": "Primitive palette step · #1C1C1A"
+        },
+        "blue-500": {
+          "$type": "color",
+          "$value": "#1D4ED8",
+          "$description": "Primitive palette step · #1D4ED8"
+        },
+        "neutral-800": {
+          "$type": "color",
+          "$value": "#232830",
+          "$description": "Primitive palette step · #232830"
+        },
+        "blue-500-c": {
+          "$type": "color",
+          "$value": "#2563EB",
+          "$description": "Primitive palette step · #2563EB"
+        },
+        "neutral-800-c": {
+          "$type": "color",
+          "$value": "#262B33",
+          "$description": "Primitive palette step · #262B33"
+        },
+        "neutral-900-j": {
+          "$type": "color",
+          "$value": "#282824",
+          "$description": "Primitive palette step · #282824"
+        },
+        "orange-900": {
+          "$type": "color",
+          "$value": "#2A2012",
+          "$description": "Primitive palette step · #2A2012"
+        },
+        "orange-900-c": {
+          "$type": "color",
+          "$value": "#2A2113",
+          "$description": "Primitive palette step · #2A2113"
+        },
+        "neutral-800-d": {
+          "$type": "color",
+          "$value": "#2B2B27",
+          "$description": "Primitive palette step · #2B2B27"
+        },
+        "red-900": {
+          "$type": "color",
+          "$value": "#2C1518",
+          "$description": "Primitive palette step · #2C1518"
+        },
+        "blue-800-d": {
+          "$type": "color",
+          "$value": "#2E3540",
+          "$description": "Primitive palette step · #2E3540"
+        },
+        "red-900-c": {
+          "$type": "color",
+          "$value": "#301813",
+          "$description": "Primitive palette step · #301813"
+        },
+        "blue-400": {
+          "$type": "color",
+          "$value": "#3182F6",
+          "$description": "Primitive palette step · #3182F6"
+        },
+        "blue-800-e": {
+          "$type": "color",
+          "$value": "#363D48",
+          "$description": "Primitive palette step · #363D48"
+        },
+        "green-500": {
+          "$type": "color",
+          "$value": "#37C08A",
+          "$description": "Primitive palette step · #37C08A"
+        },
+        "blue-400-c": {
+          "$type": "color",
+          "$value": "#4C91FF",
+          "$description": "Primitive palette step · #4C91FF"
+        },
+        "neutral-700": {
+          "$type": "color",
+          "$value": "#4E4E49",
+          "$description": "Primitive palette step · #4E4E49"
+        },
+        "blue-600": {
+          "$type": "color",
+          "$value": "#4E5968",
+          "$description": "Primitive palette step · #4E5968"
+        },
+        "green-500-c": {
+          "$type": "color",
+          "$value": "#4FC08C",
+          "$description": "Primitive palette step · #4FC08C"
+        },
+        "blue-600-c": {
+          "$type": "color",
+          "$value": "#606C7D",
+          "$description": "Primitive palette step · #606C7D"
+        },
+        "neutral-600": {
+          "$type": "color",
+          "$value": "#64645D",
+          "$description": "Primitive palette step · #64645D"
+        },
+        "blue-600-d": {
+          "$type": "color",
+          "$value": "#646E7C",
+          "$description": "Primitive palette step · #646E7C"
+        },
+        "blue-300": {
+          "$type": "color",
+          "$value": "#6A96FF",
+          "$description": "Primitive palette step · #6A96FF"
+        },
+        "blue-500-d": {
+          "$type": "color",
+          "$value": "#7C8797",
+          "$description": "Primitive palette step · #7C8797"
+        },
+        "blue-400-d": {
+          "$type": "color",
+          "$value": "#808B99",
+          "$description": "Primitive palette step · #808B99"
+        },
+        "neutral-500": {
+          "$type": "color",
+          "$value": "#86857D",
+          "$description": "Primitive palette step · #86857D"
+        },
+        "orange-700": {
+          "$type": "color",
+          "$value": "#94590A",
+          "$description": "Primitive palette step · #94590A"
+        },
+        "neutral-400": {
+          "$type": "color",
+          "$value": "#A7A69F",
+          "$description": "Primitive palette step · #A7A69F"
+        },
+        "blue-300-c": {
+          "$type": "color",
+          "$value": "#A7B0BC",
+          "$description": "Primitive palette step · #A7B0BC"
+        },
+        "orange-700-c": {
+          "$type": "color",
+          "$value": "#A96504",
+          "$description": "Primitive palette step · #A96504"
+        },
+        "red-600": {
+          "$type": "color",
+          "$value": "#BF2E17",
+          "$description": "Primitive palette step · #BF2E17"
+        },
+        "neutral-200": {
+          "$type": "color",
+          "$value": "#CBD2DB",
+          "$description": "Primitive palette step · #CBD2DB"
+        },
+        "red-500": {
+          "$type": "color",
+          "$value": "#CE343A",
+          "$description": "Primitive palette step · #CE343A"
+        },
+        "neutral-200-c": {
+          "$type": "color",
+          "$value": "#D9D8D1",
+          "$description": "Primitive palette step · #D9D8D1"
+        },
+        "orange-400": {
+          "$type": "color",
+          "$value": "#E0A44D",
+          "$description": "Primitive palette step · #E0A44D"
+        },
+        "orange-400-c": {
+          "$type": "color",
+          "$value": "#E2A54A",
+          "$description": "Primitive palette step · #E2A54A"
+        },
+        "neutral-100": {
+          "$type": "color",
+          "$value": "#E2F1E9",
+          "$description": "Primitive palette step · #E2F1E9"
+        },
+        "neutral-100-c": {
+          "$type": "color",
+          "$value": "#E3E2DC",
+          "$description": "Primitive palette step · #E3E2DC"
+        },
+        "neutral-100-d": {
+          "$type": "color",
+          "$value": "#E3E7EC",
+          "$description": "Primitive palette step · #E3E7EC"
+        },
+        "green-100": {
+          "$type": "color",
+          "$value": "#E3F5ED",
+          "$description": "Primitive palette step · #E3F5ED"
+        },
+        "neutral-100-e": {
+          "$type": "color",
+          "$value": "#E6EAF0",
+          "$description": "Primitive palette step · #E6EAF0"
+        },
+        "blue-50": {
+          "$type": "color",
+          "$value": "#E7F1FF",
+          "$description": "Primitive palette step · #E7F1FF"
+        },
+        "blue-100": {
+          "$type": "color",
+          "$value": "#E8EEFC",
+          "$description": "Primitive palette step · #E8EEFC"
+        },
+        "neutral-100-f": {
+          "$type": "color",
+          "$value": "#EFEFEA",
+          "$description": "Primitive palette step · #EFEFEA"
+        },
+        "red-300": {
+          "$type": "color",
+          "$value": "#F0636A",
+          "$description": "Primitive palette step · #F0636A"
+        },
+        "neutral-100-g": {
+          "$type": "color",
+          "$value": "#F1F0EA",
+          "$description": "Primitive palette step · #F1F0EA"
+        },
+        "neutral-50": {
+          "$type": "color",
+          "$value": "#F1F3F5",
+          "$description": "Primitive palette step · #F1F3F5"
+        },
+        "neutral-50-c": {
+          "$type": "color",
+          "$value": "#F1F4F8",
+          "$description": "Primitive palette step · #F1F4F8"
+        },
+        "red-300-c": {
+          "$type": "color",
+          "$value": "#F27C64",
+          "$description": "Primitive palette step · #F27C64"
+        },
+        "neutral-50-d": {
+          "$type": "color",
+          "$value": "#F2F4F7",
+          "$description": "Primitive palette step · #F2F4F7"
+        },
+        "neutral-50-e": {
+          "$type": "color",
+          "$value": "#F6F6F4",
+          "$description": "Primitive palette step · #F6F6F4"
+        },
+        "orange-100": {
+          "$type": "color",
+          "$value": "#F7EEDC",
+          "$description": "Primitive palette step · #F7EEDC"
+        },
+        "red-100": {
+          "$type": "color",
+          "$value": "#FAE8E4",
+          "$description": "Primitive palette step · #FAE8E4"
+        },
+        "orange-100-c": {
+          "$type": "color",
+          "$value": "#FAF0DF",
+          "$description": "Primitive palette step · #FAF0DF"
+        },
+        "neutral-50-f": {
+          "$type": "color",
+          "$value": "#FDECEC",
+          "$description": "Primitive palette step · #FDECEC"
+        },
+        "neutral-50-g": {
+          "$type": "color",
+          "$value": "#FFFFFF",
+          "$description": "Primitive palette step · #FFFFFF"
+        },
+        "neutral-950-a62": {
+          "$type": "color",
+          "$value": "rgba(0,0,0,.62)",
+          "$description": "Primitive palette step · rgba(0,0,0,.62)"
+        },
+        "blue-900-a38": {
+          "$type": "color",
+          "$value": "rgba(16,24,40,.38)",
+          "$description": "Primitive palette step · rgba(16,24,40,.38)"
+        },
+        "neutral-900-a34": {
+          "$type": "color",
+          "$value": "rgba(17,17,17,.34)",
+          "$description": "Primitive palette step · rgba(17,17,17,.34)"
+        },
+        "neutral-950-a66": {
+          "$type": "color",
+          "$value": "rgba(4,6,10,.66)",
+          "$description": "Primitive palette step · rgba(4,6,10,.66)"
+        }
+      },
+      "dimension": {
+        "0": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "Primitive dimension · 0px"
+        },
+        "1": {
+          "$type": "dimension",
+          "$value": "1px",
+          "$description": "Primitive dimension · 1px"
+        },
+        "2": {
+          "$type": "dimension",
+          "$value": "2px",
+          "$description": "Primitive dimension · 2px"
+        },
+        "4": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$description": "Primitive dimension · 4px"
+        },
+        "10": {
+          "$type": "dimension",
+          "$value": "10px",
+          "$description": "Primitive dimension · 10px"
+        },
+        "12": {
+          "$type": "dimension",
+          "$value": "12px",
+          "$description": "Primitive dimension · 12px"
+        },
+        "16": {
+          "$type": "dimension",
+          "$value": "16px",
+          "$description": "Primitive dimension · 16px"
+        },
+        "999": {
+          "$type": "dimension",
+          "$value": "999px",
+          "$description": "Primitive dimension · 999px"
+        }
+      },
+      "duration": {
+        "110": {
+          "$type": "duration",
+          "$value": "110ms",
+          "$description": "Primitive duration · 110ms"
+        },
+        "140": {
+          "$type": "duration",
+          "$value": "140ms",
+          "$description": "Primitive duration · 140ms"
+        },
+        "180": {
+          "$type": "duration",
+          "$value": "180ms",
+          "$description": "Primitive duration · 180ms"
+        },
+        "260": {
+          "$type": "duration",
+          "$value": "260ms",
+          "$description": "Primitive duration · 260ms"
+        },
+        "300": {
+          "$type": "duration",
+          "$value": "300ms",
+          "$description": "Primitive duration · 300ms"
+        },
+        "420": {
+          "$type": "duration",
+          "$value": "420ms",
+          "$description": "Primitive duration · 420ms"
+        }
+      },
+      "cubicBezier": {
+        "022-10-036-10": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.22,
+            1.0,
+            0.36,
+            1.0
+          ],
+          "$description": "Primitive easing · cubic-bezier(0.22, 1.0, 0.36, 1.0)"
+        },
+        "02-07-02-10": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.2,
+            0.7,
+            0.2,
+            1.0
+          ],
+          "$description": "Primitive easing · cubic-bezier(0.2, 0.7, 0.2, 1.0)"
+        }
+      },
+      "spacing": {
+        "1": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$description": "Spacing step 1 · 4px"
+        },
+        "2": {
+          "$type": "dimension",
+          "$value": "8px",
+          "$description": "Spacing step 2 · 8px"
+        },
+        "3": {
+          "$type": "dimension",
+          "$value": "12px",
+          "$description": "Spacing step 3 · 12px"
+        },
+        "4": {
+          "$type": "dimension",
+          "$value": "16px",
+          "$description": "Spacing step 4 · 16px"
+        },
+        "5": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "Spacing step 5 · 20px"
+        },
+        "6": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "Spacing step 6 · 24px"
+        },
+        "8": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "Spacing step 8 · 32px"
+        },
+        "10": {
+          "$type": "dimension",
+          "$value": "40px",
+          "$description": "Spacing step 10 · 40px"
+        },
+        "12": {
+          "$type": "dimension",
+          "$value": "48px",
+          "$description": "Spacing step 12 · 48px"
+        },
+        "16": {
+          "$type": "dimension",
+          "$value": "64px",
+          "$description": "Spacing step 16 · 64px"
+        },
+        "20": {
+          "$type": "dimension",
+          "$value": "80px",
+          "$description": "Spacing step 20 · 80px"
+        }
+      }
+    },
+    "semantic": {
+      "$description": "Layer 2 · Semantic — role-named tokens per theme and colour mode. Each block names its mode in $description; values alias primitive tokens.",
+      "product": {
+        "light": {
+          "$description": "Clean Product UI (product) · mode: light — semantic roles for Ctrl+S UI v0.2.0.",
+          "color": {
+            "paper": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-d}",
+              "$description": "[product · light] Page background"
+            },
+            "surface": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-g}",
+              "$description": "[product · light] Card / panel surface"
+            },
+            "surface-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-c}",
+              "$description": "[product · light] Layered surface — muted fills, inputs, drawers"
+            },
+            "surface-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-e}",
+              "$description": "[product · light] Track / pressed surface"
+            },
+            "ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-g}",
+              "$description": "[product · light] Primary text"
+            },
+            "ink-2": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-600}",
+              "$description": "[product · light] Secondary text"
+            },
+            "ink-3": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-600-d}",
+              "$description": "[product · light] Tertiary text, captions, placeholders"
+            },
+            "line": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-d}",
+              "$description": "[product · light] Hairline border"
+            },
+            "line-strong": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-200}",
+              "$description": "[product · light] Emphasised border"
+            },
+            "field-border": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500-d}",
+              "$description": "[product · light] Form-field border (≥ 3:1 on surface)"
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-400}",
+              "$description": "[product · light] Brand accent"
+            },
+            "accent-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-g}",
+              "$description": "[product · light] Text / icon on accent or CTA fill"
+            },
+            "cta-bg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500-c}",
+              "$description": "[product · light] Primary CTA fill (AA with accent-ink)"
+            },
+            "accent-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-50}",
+              "$description": "[product · light] Soft accent fill behind small accent text"
+            },
+            "accent-text": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500}",
+              "$description": "[product · light] Small accent text (AA on light surfaces)"
+            },
+            "ok": {
+              "$type": "color",
+              "$value": "{primitive.color.green-700}",
+              "$description": "[product · light] Success"
+            },
+            "ok-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.green-100}",
+              "$description": "[product · light] Success soft fill"
+            },
+            "warn": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-700-c}",
+              "$description": "[product · light] Warning"
+            },
+            "warn-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-100-c}",
+              "$description": "[product · light] Warning soft fill"
+            },
+            "danger": {
+              "$type": "color",
+              "$value": "{primitive.color.red-500}",
+              "$description": "[product · light] Danger / destructive"
+            },
+            "danger-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-f}",
+              "$description": "[product · light] Danger soft fill"
+            },
+            "inverse": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-g}",
+              "$description": "[product · light] Inverse surface (toasts)"
+            },
+            "inverse-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-g}",
+              "$description": "[product · light] Text on inverse surface"
+            },
+            "overlay": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-900-a38}",
+              "$description": "[product · light] Modal scrim"
+            }
+          },
+          "radius": {
+            "sm": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.10}",
+              "$description": "[product · light] Small radius"
+            },
+            "base": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.12}",
+              "$description": "[product · light] Base radius"
+            },
+            "lg": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.16}",
+              "$description": "[product · light] Large radius"
+            },
+            "pill": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.999}",
+              "$description": "[product · light] Pill radius"
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.1}",
+              "$description": "[product · light] Border width"
+            }
+          },
+          "elevation": {
+            "shadow": {
+              "$type": "shadow",
+              "$value": {
+                "color": "rgba(0,0,0,.04)",
+                "offsetX": "0px",
+                "offsetY": "1px",
+                "blur": "2px",
+                "spread": "0px"
+              },
+              "$description": "[product · light] Resting elevation"
+            },
+            "shadow-lift": {
+              "$type": "shadow",
+              "$value": [
+                {
+                  "color": "rgba(16,24,40,.10)",
+                  "offsetX": "0px",
+                  "offsetY": "8px",
+                  "blur": "24px",
+                  "spread": "0px"
+                },
+                {
+                  "color": "rgba(0,0,0,.04)",
+                  "offsetX": "0px",
+                  "offsetY": "1px",
+                  "blur": "2px",
+                  "spread": "0px"
+                }
+              ],
+              "$description": "[product · light] Lifted elevation (overlays, hover)"
+            }
+          },
+          "motion": {
+            "ease": {
+              "$type": "cubicBezier",
+              "$value": "{primitive.cubicBezier.022-10-036-10}",
+              "$description": "[product · light] Easing curve"
+            },
+            "duration": {
+              "$type": "duration",
+              "$value": "{primitive.duration.260}",
+              "$description": "[product · light] Base duration"
+            },
+            "duration-fast": {
+              "$type": "duration",
+              "$value": "{primitive.duration.140}",
+              "$description": "[product · light] Fast duration"
+            },
+            "duration-slow": {
+              "$type": "duration",
+              "$value": "{primitive.duration.420}",
+              "$description": "[product · light] Slow duration"
+            }
+          },
+          "typography": {
+            "font-family": {
+              "$type": "fontFamily",
+              "$value": [
+                "Ctrl+S Sans",
+                "Ctrl+S Sans KR",
+                "Inter Variable",
+                "Pretendard Variable",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "Segoe UI",
+                "Roboto",
+                "Noto Sans CJK KR",
+                "Apple SD Gothic Neo",
+                "sans-serif"
+              ],
+              "$description": "[product · light] Sans font stack"
+            },
+            "font-family-mono": {
+              "$type": "fontFamily",
+              "$value": [
+                "ui-monospace",
+                "SF Mono",
+                "Menlo",
+                "Consolas",
+                "monospace"
+              ],
+              "$description": "[product · light] Monospace font stack"
+            }
+          }
+        },
+        "dark": {
+          "$description": "Clean Product UI (product) · mode: dark — semantic roles for Ctrl+S UI v0.2.0.",
+          "color": {
+            "paper": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900}",
+              "$description": "[product · dark] Page background"
+            },
+            "surface": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-e}",
+              "$description": "[product · dark] Card / panel surface"
+            },
+            "surface-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-h}",
+              "$description": "[product · dark] Layered surface — muted fills, inputs, drawers"
+            },
+            "surface-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-800-c}",
+              "$description": "[product · dark] Track / pressed surface"
+            },
+            "ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50}",
+              "$description": "[product · dark] Primary text"
+            },
+            "ink-2": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-300-c}",
+              "$description": "[product · dark] Secondary text"
+            },
+            "ink-3": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-400-d}",
+              "$description": "[product · dark] Tertiary text, captions, placeholders"
+            },
+            "line": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-800}",
+              "$description": "[product · dark] Hairline border"
+            },
+            "line-strong": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-800-e}",
+              "$description": "[product · dark] Emphasised border"
+            },
+            "field-border": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-600-c}",
+              "$description": "[product · dark] Form-field border (≥ 3:1 on surface)"
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-400-c}",
+              "$description": "[product · dark] Brand accent"
+            },
+            "accent-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-900}",
+              "$description": "[product · dark] Text / icon on accent or CTA fill"
+            },
+            "cta-bg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-400-c}",
+              "$description": "[product · dark] Primary CTA fill (AA with accent-ink)"
+            },
+            "accent-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-800}",
+              "$description": "[product · dark] Soft accent fill behind small accent text"
+            },
+            "accent-text": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-400-c}",
+              "$description": "[product · dark] Small accent text (AA on light surfaces)"
+            },
+            "ok": {
+              "$type": "color",
+              "$value": "{primitive.color.green-500}",
+              "$description": "[product · dark] Success"
+            },
+            "ok-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.green-900}",
+              "$description": "[product · dark] Success soft fill"
+            },
+            "warn": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-400-c}",
+              "$description": "[product · dark] Warning"
+            },
+            "warn-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-900}",
+              "$description": "[product · dark] Warning soft fill"
+            },
+            "danger": {
+              "$type": "color",
+              "$value": "{primitive.color.red-300}",
+              "$description": "[product · dark] Danger / destructive"
+            },
+            "danger-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.red-900}",
+              "$description": "[product · dark] Danger soft fill"
+            },
+            "inverse": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-800-d}",
+              "$description": "[product · dark] Inverse surface (toasts)"
+            },
+            "inverse-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50}",
+              "$description": "[product · dark] Text on inverse surface"
+            },
+            "overlay": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-950-a66}",
+              "$description": "[product · dark] Modal scrim"
+            }
+          },
+          "radius": {
+            "sm": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.10}",
+              "$description": "[product · dark] Small radius"
+            },
+            "base": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.12}",
+              "$description": "[product · dark] Base radius"
+            },
+            "lg": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.16}",
+              "$description": "[product · dark] Large radius"
+            },
+            "pill": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.999}",
+              "$description": "[product · dark] Pill radius"
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.1}",
+              "$description": "[product · dark] Border width"
+            }
+          },
+          "elevation": {
+            "shadow": {
+              "$type": "shadow",
+              "$value": {
+                "color": "rgba(0,0,0,.35)",
+                "offsetX": "0px",
+                "offsetY": "1px",
+                "blur": "2px",
+                "spread": "0px"
+              },
+              "$description": "[product · dark] Resting elevation"
+            },
+            "shadow-lift": {
+              "$type": "shadow",
+              "$value": {
+                "color": "rgba(0,0,0,.5)",
+                "offsetX": "0px",
+                "offsetY": "12px",
+                "blur": "32px",
+                "spread": "0px"
+              },
+              "$description": "[product · dark] Lifted elevation (overlays, hover)"
+            }
+          },
+          "motion": {
+            "ease": {
+              "$type": "cubicBezier",
+              "$value": "{primitive.cubicBezier.022-10-036-10}",
+              "$description": "[product · dark] Easing curve"
+            },
+            "duration": {
+              "$type": "duration",
+              "$value": "{primitive.duration.260}",
+              "$description": "[product · dark] Base duration"
+            },
+            "duration-fast": {
+              "$type": "duration",
+              "$value": "{primitive.duration.140}",
+              "$description": "[product · dark] Fast duration"
+            },
+            "duration-slow": {
+              "$type": "duration",
+              "$value": "{primitive.duration.420}",
+              "$description": "[product · dark] Slow duration"
+            }
+          },
+          "typography": {
+            "font-family": {
+              "$type": "fontFamily",
+              "$value": [
+                "Ctrl+S Sans",
+                "Ctrl+S Sans KR",
+                "Inter Variable",
+                "Pretendard Variable",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "Segoe UI",
+                "Roboto",
+                "Noto Sans CJK KR",
+                "Apple SD Gothic Neo",
+                "sans-serif"
+              ],
+              "$description": "[product · dark] Sans font stack"
+            },
+            "font-family-mono": {
+              "$type": "fontFamily",
+              "$value": [
+                "ui-monospace",
+                "SF Mono",
+                "Menlo",
+                "Consolas",
+                "monospace"
+              ],
+              "$description": "[product · dark] Monospace font stack"
+            }
+          }
+        }
+      },
+      "swiss": {
+        "light": {
+          "$description": "Editorial Monotone (swiss) · mode: light — semantic roles for Ctrl+S UI v0.2.0.",
+          "color": {
+            "paper": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-e}",
+              "$description": "[swiss · light] Page background"
+            },
+            "surface": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-g}",
+              "$description": "[swiss · light] Card / panel surface"
+            },
+            "surface-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-f}",
+              "$description": "[swiss · light] Layered surface — muted fills, inputs, drawers"
+            },
+            "surface-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-c}",
+              "$description": "[swiss · light] Track / pressed surface"
+            },
+            "ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-d}",
+              "$description": "[swiss · light] Primary text"
+            },
+            "ink-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-700}",
+              "$description": "[swiss · light] Secondary text"
+            },
+            "ink-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-600}",
+              "$description": "[swiss · light] Tertiary text, captions, placeholders"
+            },
+            "line": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-200-c}",
+              "$description": "[swiss · light] Hairline border"
+            },
+            "line-strong": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-d}",
+              "$description": "[swiss · light] Emphasised border"
+            },
+            "field-border": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-d}",
+              "$description": "[swiss · light] Form-field border (≥ 3:1 on surface)"
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500-c}",
+              "$description": "[swiss · light] Brand accent"
+            },
+            "accent-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-g}",
+              "$description": "[swiss · light] Text / icon on accent or CTA fill"
+            },
+            "cta-bg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500-c}",
+              "$description": "[swiss · light] Primary CTA fill (AA with accent-ink)"
+            },
+            "accent-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-100}",
+              "$description": "[swiss · light] Soft accent fill behind small accent text"
+            },
+            "accent-text": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-500}",
+              "$description": "[swiss · light] Small accent text (AA on light surfaces)"
+            },
+            "ok": {
+              "$type": "color",
+              "$value": "{primitive.color.green-700-c}",
+              "$description": "[swiss · light] Success"
+            },
+            "ok-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100}",
+              "$description": "[swiss · light] Success soft fill"
+            },
+            "warn": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-700}",
+              "$description": "[swiss · light] Warning"
+            },
+            "warn-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-100}",
+              "$description": "[swiss · light] Warning soft fill"
+            },
+            "danger": {
+              "$type": "color",
+              "$value": "{primitive.color.red-600}",
+              "$description": "[swiss · light] Danger / destructive"
+            },
+            "danger-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.red-100}",
+              "$description": "[swiss · light] Danger soft fill"
+            },
+            "inverse": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-d}",
+              "$description": "[swiss · light] Inverse surface (toasts)"
+            },
+            "inverse-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-50-e}",
+              "$description": "[swiss · light] Text on inverse surface"
+            },
+            "overlay": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-a34}",
+              "$description": "[swiss · light] Modal scrim"
+            }
+          },
+          "radius": {
+            "sm": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.0}",
+              "$description": "[swiss · light] Small radius"
+            },
+            "base": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.2}",
+              "$description": "[swiss · light] Base radius"
+            },
+            "lg": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.4}",
+              "$description": "[swiss · light] Large radius"
+            },
+            "pill": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.2}",
+              "$description": "[swiss · light] Pill radius"
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.1}",
+              "$description": "[swiss · light] Border width"
+            }
+          },
+          "elevation": {
+            "shadow": {
+              "$type": "shadow",
+              "$value": {
+                "color": "#00000000",
+                "offsetX": "0px",
+                "offsetY": "0px",
+                "blur": "0px",
+                "spread": "0px"
+              },
+              "$description": "[swiss · light] Resting elevation"
+            },
+            "shadow-lift": {
+              "$type": "shadow",
+              "$value": {
+                "color": "#00000000",
+                "offsetX": "0px",
+                "offsetY": "0px",
+                "blur": "0px",
+                "spread": "0px"
+              },
+              "$description": "[swiss · light] Lifted elevation (overlays, hover)"
+            }
+          },
+          "motion": {
+            "ease": {
+              "$type": "cubicBezier",
+              "$value": "{primitive.cubicBezier.02-07-02-10}",
+              "$description": "[swiss · light] Easing curve"
+            },
+            "duration": {
+              "$type": "duration",
+              "$value": "{primitive.duration.180}",
+              "$description": "[swiss · light] Base duration"
+            },
+            "duration-fast": {
+              "$type": "duration",
+              "$value": "{primitive.duration.110}",
+              "$description": "[swiss · light] Fast duration"
+            },
+            "duration-slow": {
+              "$type": "duration",
+              "$value": "{primitive.duration.300}",
+              "$description": "[swiss · light] Slow duration"
+            }
+          },
+          "typography": {
+            "font-family": {
+              "$type": "fontFamily",
+              "$value": [
+                "Ctrl+S Sans",
+                "Ctrl+S Sans KR",
+                "Inter Variable",
+                "Pretendard Variable",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "Segoe UI",
+                "Roboto",
+                "Noto Sans CJK KR",
+                "Apple SD Gothic Neo",
+                "sans-serif"
+              ],
+              "$description": "[swiss · light] Sans font stack"
+            },
+            "font-family-mono": {
+              "$type": "fontFamily",
+              "$value": [
+                "ui-monospace",
+                "SF Mono",
+                "Menlo",
+                "Consolas",
+                "monospace"
+              ],
+              "$description": "[swiss · light] Monospace font stack"
+            }
+          }
+        },
+        "dark": {
+          "$description": "Editorial Monotone (swiss) · mode: dark — semantic roles for Ctrl+S UI v0.2.0.",
+          "color": {
+            "paper": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-c}",
+              "$description": "[swiss · dark] Page background"
+            },
+            "surface": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-f}",
+              "$description": "[swiss · dark] Card / panel surface"
+            },
+            "surface-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-i}",
+              "$description": "[swiss · dark] Layered surface — muted fills, inputs, drawers"
+            },
+            "surface-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-j}",
+              "$description": "[swiss · dark] Track / pressed surface"
+            },
+            "ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-g}",
+              "$description": "[swiss · dark] Primary text"
+            },
+            "ink-2": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-400}",
+              "$description": "[swiss · dark] Secondary text"
+            },
+            "ink-3": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-500}",
+              "$description": "[swiss · dark] Tertiary text, captions, placeholders"
+            },
+            "line": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-800-d}",
+              "$description": "[swiss · dark] Hairline border"
+            },
+            "line-strong": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-g}",
+              "$description": "[swiss · dark] Emphasised border"
+            },
+            "field-border": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-g}",
+              "$description": "[swiss · dark] Form-field border (≥ 3:1 on surface)"
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-300}",
+              "$description": "[swiss · dark] Brand accent"
+            },
+            "accent-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-900-c}",
+              "$description": "[swiss · dark] Text / icon on accent or CTA fill"
+            },
+            "cta-bg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-300}",
+              "$description": "[swiss · dark] Primary CTA fill (AA with accent-ink)"
+            },
+            "accent-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-800-c}",
+              "$description": "[swiss · dark] Soft accent fill behind small accent text"
+            },
+            "accent-text": {
+              "$type": "color",
+              "$value": "{primitive.color.blue-300}",
+              "$description": "[swiss · dark] Small accent text (AA on light surfaces)"
+            },
+            "ok": {
+              "$type": "color",
+              "$value": "{primitive.color.green-500-c}",
+              "$description": "[swiss · dark] Success"
+            },
+            "ok-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.green-900-c}",
+              "$description": "[swiss · dark] Success soft fill"
+            },
+            "warn": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-400}",
+              "$description": "[swiss · dark] Warning"
+            },
+            "warn-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.orange-900-c}",
+              "$description": "[swiss · dark] Warning soft fill"
+            },
+            "danger": {
+              "$type": "color",
+              "$value": "{primitive.color.red-300-c}",
+              "$description": "[swiss · dark] Danger / destructive"
+            },
+            "danger-soft": {
+              "$type": "color",
+              "$value": "{primitive.color.red-900-c}",
+              "$description": "[swiss · dark] Danger soft fill"
+            },
+            "inverse": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-100-g}",
+              "$description": "[swiss · dark] Inverse surface (toasts)"
+            },
+            "inverse-ink": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-900-c}",
+              "$description": "[swiss · dark] Text on inverse surface"
+            },
+            "overlay": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral-950-a62}",
+              "$description": "[swiss · dark] Modal scrim"
+            }
+          },
+          "radius": {
+            "sm": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.0}",
+              "$description": "[swiss · dark] Small radius"
+            },
+            "base": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.2}",
+              "$description": "[swiss · dark] Base radius"
+            },
+            "lg": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.4}",
+              "$description": "[swiss · dark] Large radius"
+            },
+            "pill": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.2}",
+              "$description": "[swiss · dark] Pill radius"
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.1}",
+              "$description": "[swiss · dark] Border width"
+            }
+          },
+          "elevation": {
+            "shadow": {
+              "$type": "shadow",
+              "$value": {
+                "color": "#00000000",
+                "offsetX": "0px",
+                "offsetY": "0px",
+                "blur": "0px",
+                "spread": "0px"
+              },
+              "$description": "[swiss · dark] Resting elevation"
+            },
+            "shadow-lift": {
+              "$type": "shadow",
+              "$value": {
+                "color": "#00000000",
+                "offsetX": "0px",
+                "offsetY": "0px",
+                "blur": "0px",
+                "spread": "0px"
+              },
+              "$description": "[swiss · dark] Lifted elevation (overlays, hover)"
+            }
+          },
+          "motion": {
+            "ease": {
+              "$type": "cubicBezier",
+              "$value": "{primitive.cubicBezier.02-07-02-10}",
+              "$description": "[swiss · dark] Easing curve"
+            },
+            "duration": {
+              "$type": "duration",
+              "$value": "{primitive.duration.180}",
+              "$description": "[swiss · dark] Base duration"
+            },
+            "duration-fast": {
+              "$type": "duration",
+              "$value": "{primitive.duration.110}",
+              "$description": "[swiss · dark] Fast duration"
+            },
+            "duration-slow": {
+              "$type": "duration",
+              "$value": "{primitive.duration.300}",
+              "$description": "[swiss · dark] Slow duration"
+            }
+          },
+          "typography": {
+            "font-family": {
+              "$type": "fontFamily",
+              "$value": [
+                "Ctrl+S Sans",
+                "Ctrl+S Sans KR",
+                "Inter Variable",
+                "Pretendard Variable",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "Segoe UI",
+                "Roboto",
+                "Noto Sans CJK KR",
+                "Apple SD Gothic Neo",
+                "sans-serif"
+              ],
+              "$description": "[swiss · dark] Sans font stack"
+            },
+            "font-family-mono": {
+              "$type": "fontFamily",
+              "$value": [
+                "ui-monospace",
+                "SF Mono",
+                "Menlo",
+                "Consolas",
+                "monospace"
+              ],
+              "$description": "[swiss · dark] Monospace font stack"
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "$description": "Layer 3 · Component — part-level roles that alias semantic tokens. Every block notes its colour mode; switch blocks with data-cs-theme / data-cs-mode.",
+      "product": {
+        "light": {
+          "$description": "Clean Product UI (product) · mode: light — component tokens.",
+          "button": {
+            "primary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.cta-bg}",
+                "$description": "[product · light] button.primary.background → --cs-cta-bg"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-ink}",
+                "$description": "[product · light] button.primary.foreground → --cs-accent-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.base}",
+                "$description": "[product · light] button.primary.radius → --cs-radius"
+              }
+            },
+            "secondary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.surface}",
+                "$description": "[product · light] button.secondary.background → --cs-surface"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink}",
+                "$description": "[product · light] button.secondary.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.line-strong}",
+                "$description": "[product · light] button.secondary.border → --cs-line-strong"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.base}",
+                "$description": "[product · light] button.secondary.radius → --cs-radius"
+              }
+            },
+            "ghost": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink}",
+                "$description": "[product · light] button.ghost.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.line}",
+                "$description": "[product · light] button.ghost.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.base}",
+                "$description": "[product · light] button.ghost.radius → --cs-radius"
+              }
+            },
+            "press": {
+              "scale": {
+                "$type": "duration",
+                "$value": "{semantic.product.light.motion.duration-fast}",
+                "$description": "[product · light] button.press.scale → --cs-dur-fast"
+              }
+            }
+          },
+          "card": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.surface}",
+                "$description": "[product · light] card.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.line}",
+                "$description": "[product · light] card.default.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.lg}",
+                "$description": "[product · light] card.default.radius → --cs-radius-lg"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.product.light.elevation.shadow}",
+                "$description": "[product · light] card.default.shadow → --cs-shadow"
+              }
+            },
+            "muted": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.surface-2}",
+                "$description": "[product · light] card.muted.background → --cs-surface-2"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink-2}",
+                "$description": "[product · light] card.muted.foreground → --cs-ink-2"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.lg}",
+                "$description": "[product · light] card.muted.radius → --cs-radius-lg"
+              }
+            }
+          },
+          "field": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.surface}",
+                "$description": "[product · light] field.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.field-border}",
+                "$description": "[product · light] field.default.border → --cs-field-border"
+              },
+              "text": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink}",
+                "$description": "[product · light] field.default.text → --cs-ink"
+              },
+              "placeholder": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink-3}",
+                "$description": "[product · light] field.default.placeholder → --cs-ink-3"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.base}",
+                "$description": "[product · light] field.default.radius → --cs-radius"
+              }
+            },
+            "focus": {
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent}",
+                "$description": "[product · light] field.focus.border → --cs-accent"
+              },
+              "ring": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-soft}",
+                "$description": "[product · light] field.focus.ring → --cs-accent-soft"
+              }
+            }
+          },
+          "focus": {
+            "ring": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent}",
+                "$description": "[product · light] focus.ring.color → --cs-accent"
+              }
+            }
+          },
+          "text": {
+            "heading": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink}",
+                "$description": "[product · light] text.heading.color → --cs-ink"
+              }
+            },
+            "body": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink-2}",
+                "$description": "[product · light] text.body.color → --cs-ink-2"
+              }
+            },
+            "muted": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ink-3}",
+                "$description": "[product · light] text.muted.color → --cs-ink-3"
+              }
+            },
+            "link": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-text}",
+                "$description": "[product · light] text.link.color → --cs-accent-text"
+              }
+            },
+            "on-accent": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-ink}",
+                "$description": "[product · light] text.on-accent.color → --cs-accent-ink"
+              }
+            }
+          },
+          "badge": {
+            "soft": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-soft}",
+                "$description": "[product · light] badge.soft.background → --cs-accent-soft"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.accent-text}",
+                "$description": "[product · light] badge.soft.foreground → --cs-accent-text"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.sm}",
+                "$description": "[product · light] badge.soft.radius → --cs-radius-sm"
+              }
+            }
+          },
+          "overlay": {
+            "surface": {
+              "scrim": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.overlay}",
+                "$description": "[product · light] overlay.surface.scrim → --cs-overlay"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.surface}",
+                "$description": "[product · light] overlay.surface.background → --cs-surface"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.product.light.elevation.shadow-lift}",
+                "$description": "[product · light] overlay.surface.shadow → --cs-shadow-lift"
+              }
+            }
+          },
+          "toast": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.inverse}",
+                "$description": "[product · light] toast.default.background → --cs-inverse"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.inverse-ink}",
+                "$description": "[product · light] toast.default.foreground → --cs-inverse-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.light.radius.base}",
+                "$description": "[product · light] toast.default.radius → --cs-radius"
+              }
+            }
+          },
+          "status": {
+            "positive": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ok}",
+                "$description": "[product · light] status.positive.color → --cs-ok"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.ok-soft}",
+                "$description": "[product · light] status.positive.soft → --cs-ok-soft"
+              }
+            },
+            "warning": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.warn}",
+                "$description": "[product · light] status.warning.color → --cs-warn"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.warn-soft}",
+                "$description": "[product · light] status.warning.soft → --cs-warn-soft"
+              }
+            },
+            "danger": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.danger}",
+                "$description": "[product · light] status.danger.color → --cs-danger"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.light.color.danger-soft}",
+                "$description": "[product · light] status.danger.soft → --cs-danger-soft"
+              }
+            }
+          },
+          "motion": {
+            "timing": {
+              "ease": {
+                "$type": "cubicBezier",
+                "$value": "{semantic.product.light.motion.ease}",
+                "$description": "[product · light] motion.timing.ease → --cs-ease"
+              },
+              "base": {
+                "$type": "duration",
+                "$value": "{semantic.product.light.motion.duration}",
+                "$description": "[product · light] motion.timing.base → --cs-dur"
+              },
+              "fast": {
+                "$type": "duration",
+                "$value": "{semantic.product.light.motion.duration-fast}",
+                "$description": "[product · light] motion.timing.fast → --cs-dur-fast"
+              },
+              "slow": {
+                "$type": "duration",
+                "$value": "{semantic.product.light.motion.duration-slow}",
+                "$description": "[product · light] motion.timing.slow → --cs-dur-slow"
+              }
+            }
+          },
+          "type": {
+            "family": {
+              "sans": {
+                "$type": "fontFamily",
+                "$value": "{semantic.product.light.typography.font-family}",
+                "$description": "[product · light] type.family.sans → --cs-font"
+              },
+              "mono": {
+                "$type": "fontFamily",
+                "$value": "{semantic.product.light.typography.font-family-mono}",
+                "$description": "[product · light] type.family.mono → --cs-font-mono"
+              }
+            }
+          }
+        },
+        "dark": {
+          "$description": "Clean Product UI (product) · mode: dark — component tokens.",
+          "button": {
+            "primary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.cta-bg}",
+                "$description": "[product · dark] button.primary.background → --cs-cta-bg"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-ink}",
+                "$description": "[product · dark] button.primary.foreground → --cs-accent-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.base}",
+                "$description": "[product · dark] button.primary.radius → --cs-radius"
+              }
+            },
+            "secondary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.surface}",
+                "$description": "[product · dark] button.secondary.background → --cs-surface"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink}",
+                "$description": "[product · dark] button.secondary.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.line-strong}",
+                "$description": "[product · dark] button.secondary.border → --cs-line-strong"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.base}",
+                "$description": "[product · dark] button.secondary.radius → --cs-radius"
+              }
+            },
+            "ghost": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink}",
+                "$description": "[product · dark] button.ghost.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.line}",
+                "$description": "[product · dark] button.ghost.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.base}",
+                "$description": "[product · dark] button.ghost.radius → --cs-radius"
+              }
+            },
+            "press": {
+              "scale": {
+                "$type": "duration",
+                "$value": "{semantic.product.dark.motion.duration-fast}",
+                "$description": "[product · dark] button.press.scale → --cs-dur-fast"
+              }
+            }
+          },
+          "card": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.surface}",
+                "$description": "[product · dark] card.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.line}",
+                "$description": "[product · dark] card.default.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.lg}",
+                "$description": "[product · dark] card.default.radius → --cs-radius-lg"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.product.dark.elevation.shadow}",
+                "$description": "[product · dark] card.default.shadow → --cs-shadow"
+              }
+            },
+            "muted": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.surface-2}",
+                "$description": "[product · dark] card.muted.background → --cs-surface-2"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink-2}",
+                "$description": "[product · dark] card.muted.foreground → --cs-ink-2"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.lg}",
+                "$description": "[product · dark] card.muted.radius → --cs-radius-lg"
+              }
+            }
+          },
+          "field": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.surface}",
+                "$description": "[product · dark] field.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.field-border}",
+                "$description": "[product · dark] field.default.border → --cs-field-border"
+              },
+              "text": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink}",
+                "$description": "[product · dark] field.default.text → --cs-ink"
+              },
+              "placeholder": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink-3}",
+                "$description": "[product · dark] field.default.placeholder → --cs-ink-3"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.base}",
+                "$description": "[product · dark] field.default.radius → --cs-radius"
+              }
+            },
+            "focus": {
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent}",
+                "$description": "[product · dark] field.focus.border → --cs-accent"
+              },
+              "ring": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-soft}",
+                "$description": "[product · dark] field.focus.ring → --cs-accent-soft"
+              }
+            }
+          },
+          "focus": {
+            "ring": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent}",
+                "$description": "[product · dark] focus.ring.color → --cs-accent"
+              }
+            }
+          },
+          "text": {
+            "heading": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink}",
+                "$description": "[product · dark] text.heading.color → --cs-ink"
+              }
+            },
+            "body": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink-2}",
+                "$description": "[product · dark] text.body.color → --cs-ink-2"
+              }
+            },
+            "muted": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ink-3}",
+                "$description": "[product · dark] text.muted.color → --cs-ink-3"
+              }
+            },
+            "link": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-text}",
+                "$description": "[product · dark] text.link.color → --cs-accent-text"
+              }
+            },
+            "on-accent": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-ink}",
+                "$description": "[product · dark] text.on-accent.color → --cs-accent-ink"
+              }
+            }
+          },
+          "badge": {
+            "soft": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-soft}",
+                "$description": "[product · dark] badge.soft.background → --cs-accent-soft"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.accent-text}",
+                "$description": "[product · dark] badge.soft.foreground → --cs-accent-text"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.sm}",
+                "$description": "[product · dark] badge.soft.radius → --cs-radius-sm"
+              }
+            }
+          },
+          "overlay": {
+            "surface": {
+              "scrim": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.overlay}",
+                "$description": "[product · dark] overlay.surface.scrim → --cs-overlay"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.surface}",
+                "$description": "[product · dark] overlay.surface.background → --cs-surface"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.product.dark.elevation.shadow-lift}",
+                "$description": "[product · dark] overlay.surface.shadow → --cs-shadow-lift"
+              }
+            }
+          },
+          "toast": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.inverse}",
+                "$description": "[product · dark] toast.default.background → --cs-inverse"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.inverse-ink}",
+                "$description": "[product · dark] toast.default.foreground → --cs-inverse-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.product.dark.radius.base}",
+                "$description": "[product · dark] toast.default.radius → --cs-radius"
+              }
+            }
+          },
+          "status": {
+            "positive": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ok}",
+                "$description": "[product · dark] status.positive.color → --cs-ok"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.ok-soft}",
+                "$description": "[product · dark] status.positive.soft → --cs-ok-soft"
+              }
+            },
+            "warning": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.warn}",
+                "$description": "[product · dark] status.warning.color → --cs-warn"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.warn-soft}",
+                "$description": "[product · dark] status.warning.soft → --cs-warn-soft"
+              }
+            },
+            "danger": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.danger}",
+                "$description": "[product · dark] status.danger.color → --cs-danger"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.product.dark.color.danger-soft}",
+                "$description": "[product · dark] status.danger.soft → --cs-danger-soft"
+              }
+            }
+          },
+          "motion": {
+            "timing": {
+              "ease": {
+                "$type": "cubicBezier",
+                "$value": "{semantic.product.dark.motion.ease}",
+                "$description": "[product · dark] motion.timing.ease → --cs-ease"
+              },
+              "base": {
+                "$type": "duration",
+                "$value": "{semantic.product.dark.motion.duration}",
+                "$description": "[product · dark] motion.timing.base → --cs-dur"
+              },
+              "fast": {
+                "$type": "duration",
+                "$value": "{semantic.product.dark.motion.duration-fast}",
+                "$description": "[product · dark] motion.timing.fast → --cs-dur-fast"
+              },
+              "slow": {
+                "$type": "duration",
+                "$value": "{semantic.product.dark.motion.duration-slow}",
+                "$description": "[product · dark] motion.timing.slow → --cs-dur-slow"
+              }
+            }
+          },
+          "type": {
+            "family": {
+              "sans": {
+                "$type": "fontFamily",
+                "$value": "{semantic.product.dark.typography.font-family}",
+                "$description": "[product · dark] type.family.sans → --cs-font"
+              },
+              "mono": {
+                "$type": "fontFamily",
+                "$value": "{semantic.product.dark.typography.font-family-mono}",
+                "$description": "[product · dark] type.family.mono → --cs-font-mono"
+              }
+            }
+          }
+        }
+      },
+      "swiss": {
+        "light": {
+          "$description": "Editorial Monotone (swiss) · mode: light — component tokens.",
+          "button": {
+            "primary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.cta-bg}",
+                "$description": "[swiss · light] button.primary.background → --cs-cta-bg"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-ink}",
+                "$description": "[swiss · light] button.primary.foreground → --cs-accent-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.base}",
+                "$description": "[swiss · light] button.primary.radius → --cs-radius"
+              }
+            },
+            "secondary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.surface}",
+                "$description": "[swiss · light] button.secondary.background → --cs-surface"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink}",
+                "$description": "[swiss · light] button.secondary.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.line-strong}",
+                "$description": "[swiss · light] button.secondary.border → --cs-line-strong"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.base}",
+                "$description": "[swiss · light] button.secondary.radius → --cs-radius"
+              }
+            },
+            "ghost": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink}",
+                "$description": "[swiss · light] button.ghost.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.line}",
+                "$description": "[swiss · light] button.ghost.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.base}",
+                "$description": "[swiss · light] button.ghost.radius → --cs-radius"
+              }
+            },
+            "press": {
+              "scale": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.light.motion.duration-fast}",
+                "$description": "[swiss · light] button.press.scale → --cs-dur-fast"
+              }
+            }
+          },
+          "card": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.surface}",
+                "$description": "[swiss · light] card.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.line}",
+                "$description": "[swiss · light] card.default.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.lg}",
+                "$description": "[swiss · light] card.default.radius → --cs-radius-lg"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.swiss.light.elevation.shadow}",
+                "$description": "[swiss · light] card.default.shadow → --cs-shadow"
+              }
+            },
+            "muted": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.surface-2}",
+                "$description": "[swiss · light] card.muted.background → --cs-surface-2"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink-2}",
+                "$description": "[swiss · light] card.muted.foreground → --cs-ink-2"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.lg}",
+                "$description": "[swiss · light] card.muted.radius → --cs-radius-lg"
+              }
+            }
+          },
+          "field": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.surface}",
+                "$description": "[swiss · light] field.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.field-border}",
+                "$description": "[swiss · light] field.default.border → --cs-field-border"
+              },
+              "text": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink}",
+                "$description": "[swiss · light] field.default.text → --cs-ink"
+              },
+              "placeholder": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink-3}",
+                "$description": "[swiss · light] field.default.placeholder → --cs-ink-3"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.base}",
+                "$description": "[swiss · light] field.default.radius → --cs-radius"
+              }
+            },
+            "focus": {
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent}",
+                "$description": "[swiss · light] field.focus.border → --cs-accent"
+              },
+              "ring": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-soft}",
+                "$description": "[swiss · light] field.focus.ring → --cs-accent-soft"
+              }
+            }
+          },
+          "focus": {
+            "ring": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent}",
+                "$description": "[swiss · light] focus.ring.color → --cs-accent"
+              }
+            }
+          },
+          "text": {
+            "heading": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink}",
+                "$description": "[swiss · light] text.heading.color → --cs-ink"
+              }
+            },
+            "body": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink-2}",
+                "$description": "[swiss · light] text.body.color → --cs-ink-2"
+              }
+            },
+            "muted": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ink-3}",
+                "$description": "[swiss · light] text.muted.color → --cs-ink-3"
+              }
+            },
+            "link": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-text}",
+                "$description": "[swiss · light] text.link.color → --cs-accent-text"
+              }
+            },
+            "on-accent": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-ink}",
+                "$description": "[swiss · light] text.on-accent.color → --cs-accent-ink"
+              }
+            }
+          },
+          "badge": {
+            "soft": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-soft}",
+                "$description": "[swiss · light] badge.soft.background → --cs-accent-soft"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.accent-text}",
+                "$description": "[swiss · light] badge.soft.foreground → --cs-accent-text"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.sm}",
+                "$description": "[swiss · light] badge.soft.radius → --cs-radius-sm"
+              }
+            }
+          },
+          "overlay": {
+            "surface": {
+              "scrim": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.overlay}",
+                "$description": "[swiss · light] overlay.surface.scrim → --cs-overlay"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.surface}",
+                "$description": "[swiss · light] overlay.surface.background → --cs-surface"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.swiss.light.elevation.shadow-lift}",
+                "$description": "[swiss · light] overlay.surface.shadow → --cs-shadow-lift"
+              }
+            }
+          },
+          "toast": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.inverse}",
+                "$description": "[swiss · light] toast.default.background → --cs-inverse"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.inverse-ink}",
+                "$description": "[swiss · light] toast.default.foreground → --cs-inverse-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.light.radius.base}",
+                "$description": "[swiss · light] toast.default.radius → --cs-radius"
+              }
+            }
+          },
+          "status": {
+            "positive": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ok}",
+                "$description": "[swiss · light] status.positive.color → --cs-ok"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.ok-soft}",
+                "$description": "[swiss · light] status.positive.soft → --cs-ok-soft"
+              }
+            },
+            "warning": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.warn}",
+                "$description": "[swiss · light] status.warning.color → --cs-warn"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.warn-soft}",
+                "$description": "[swiss · light] status.warning.soft → --cs-warn-soft"
+              }
+            },
+            "danger": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.danger}",
+                "$description": "[swiss · light] status.danger.color → --cs-danger"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.light.color.danger-soft}",
+                "$description": "[swiss · light] status.danger.soft → --cs-danger-soft"
+              }
+            }
+          },
+          "motion": {
+            "timing": {
+              "ease": {
+                "$type": "cubicBezier",
+                "$value": "{semantic.swiss.light.motion.ease}",
+                "$description": "[swiss · light] motion.timing.ease → --cs-ease"
+              },
+              "base": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.light.motion.duration}",
+                "$description": "[swiss · light] motion.timing.base → --cs-dur"
+              },
+              "fast": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.light.motion.duration-fast}",
+                "$description": "[swiss · light] motion.timing.fast → --cs-dur-fast"
+              },
+              "slow": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.light.motion.duration-slow}",
+                "$description": "[swiss · light] motion.timing.slow → --cs-dur-slow"
+              }
+            }
+          },
+          "type": {
+            "family": {
+              "sans": {
+                "$type": "fontFamily",
+                "$value": "{semantic.swiss.light.typography.font-family}",
+                "$description": "[swiss · light] type.family.sans → --cs-font"
+              },
+              "mono": {
+                "$type": "fontFamily",
+                "$value": "{semantic.swiss.light.typography.font-family-mono}",
+                "$description": "[swiss · light] type.family.mono → --cs-font-mono"
+              }
+            }
+          }
+        },
+        "dark": {
+          "$description": "Editorial Monotone (swiss) · mode: dark — component tokens.",
+          "button": {
+            "primary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.cta-bg}",
+                "$description": "[swiss · dark] button.primary.background → --cs-cta-bg"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-ink}",
+                "$description": "[swiss · dark] button.primary.foreground → --cs-accent-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.base}",
+                "$description": "[swiss · dark] button.primary.radius → --cs-radius"
+              }
+            },
+            "secondary": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.surface}",
+                "$description": "[swiss · dark] button.secondary.background → --cs-surface"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink}",
+                "$description": "[swiss · dark] button.secondary.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.line-strong}",
+                "$description": "[swiss · dark] button.secondary.border → --cs-line-strong"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.base}",
+                "$description": "[swiss · dark] button.secondary.radius → --cs-radius"
+              }
+            },
+            "ghost": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink}",
+                "$description": "[swiss · dark] button.ghost.foreground → --cs-ink"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.line}",
+                "$description": "[swiss · dark] button.ghost.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.base}",
+                "$description": "[swiss · dark] button.ghost.radius → --cs-radius"
+              }
+            },
+            "press": {
+              "scale": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.dark.motion.duration-fast}",
+                "$description": "[swiss · dark] button.press.scale → --cs-dur-fast"
+              }
+            }
+          },
+          "card": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.surface}",
+                "$description": "[swiss · dark] card.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.line}",
+                "$description": "[swiss · dark] card.default.border → --cs-line"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.lg}",
+                "$description": "[swiss · dark] card.default.radius → --cs-radius-lg"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.swiss.dark.elevation.shadow}",
+                "$description": "[swiss · dark] card.default.shadow → --cs-shadow"
+              }
+            },
+            "muted": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.surface-2}",
+                "$description": "[swiss · dark] card.muted.background → --cs-surface-2"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink-2}",
+                "$description": "[swiss · dark] card.muted.foreground → --cs-ink-2"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.lg}",
+                "$description": "[swiss · dark] card.muted.radius → --cs-radius-lg"
+              }
+            }
+          },
+          "field": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.surface}",
+                "$description": "[swiss · dark] field.default.background → --cs-surface"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.field-border}",
+                "$description": "[swiss · dark] field.default.border → --cs-field-border"
+              },
+              "text": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink}",
+                "$description": "[swiss · dark] field.default.text → --cs-ink"
+              },
+              "placeholder": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink-3}",
+                "$description": "[swiss · dark] field.default.placeholder → --cs-ink-3"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.base}",
+                "$description": "[swiss · dark] field.default.radius → --cs-radius"
+              }
+            },
+            "focus": {
+              "border": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent}",
+                "$description": "[swiss · dark] field.focus.border → --cs-accent"
+              },
+              "ring": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-soft}",
+                "$description": "[swiss · dark] field.focus.ring → --cs-accent-soft"
+              }
+            }
+          },
+          "focus": {
+            "ring": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent}",
+                "$description": "[swiss · dark] focus.ring.color → --cs-accent"
+              }
+            }
+          },
+          "text": {
+            "heading": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink}",
+                "$description": "[swiss · dark] text.heading.color → --cs-ink"
+              }
+            },
+            "body": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink-2}",
+                "$description": "[swiss · dark] text.body.color → --cs-ink-2"
+              }
+            },
+            "muted": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ink-3}",
+                "$description": "[swiss · dark] text.muted.color → --cs-ink-3"
+              }
+            },
+            "link": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-text}",
+                "$description": "[swiss · dark] text.link.color → --cs-accent-text"
+              }
+            },
+            "on-accent": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-ink}",
+                "$description": "[swiss · dark] text.on-accent.color → --cs-accent-ink"
+              }
+            }
+          },
+          "badge": {
+            "soft": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-soft}",
+                "$description": "[swiss · dark] badge.soft.background → --cs-accent-soft"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.accent-text}",
+                "$description": "[swiss · dark] badge.soft.foreground → --cs-accent-text"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.sm}",
+                "$description": "[swiss · dark] badge.soft.radius → --cs-radius-sm"
+              }
+            }
+          },
+          "overlay": {
+            "surface": {
+              "scrim": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.overlay}",
+                "$description": "[swiss · dark] overlay.surface.scrim → --cs-overlay"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.surface}",
+                "$description": "[swiss · dark] overlay.surface.background → --cs-surface"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{semantic.swiss.dark.elevation.shadow-lift}",
+                "$description": "[swiss · dark] overlay.surface.shadow → --cs-shadow-lift"
+              }
+            }
+          },
+          "toast": {
+            "default": {
+              "background": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.inverse}",
+                "$description": "[swiss · dark] toast.default.background → --cs-inverse"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.inverse-ink}",
+                "$description": "[swiss · dark] toast.default.foreground → --cs-inverse-ink"
+              },
+              "radius": {
+                "$type": "dimension",
+                "$value": "{semantic.swiss.dark.radius.base}",
+                "$description": "[swiss · dark] toast.default.radius → --cs-radius"
+              }
+            }
+          },
+          "status": {
+            "positive": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ok}",
+                "$description": "[swiss · dark] status.positive.color → --cs-ok"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.ok-soft}",
+                "$description": "[swiss · dark] status.positive.soft → --cs-ok-soft"
+              }
+            },
+            "warning": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.warn}",
+                "$description": "[swiss · dark] status.warning.color → --cs-warn"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.warn-soft}",
+                "$description": "[swiss · dark] status.warning.soft → --cs-warn-soft"
+              }
+            },
+            "danger": {
+              "color": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.danger}",
+                "$description": "[swiss · dark] status.danger.color → --cs-danger"
+              },
+              "soft": {
+                "$type": "color",
+                "$value": "{semantic.swiss.dark.color.danger-soft}",
+                "$description": "[swiss · dark] status.danger.soft → --cs-danger-soft"
+              }
+            }
+          },
+          "motion": {
+            "timing": {
+              "ease": {
+                "$type": "cubicBezier",
+                "$value": "{semantic.swiss.dark.motion.ease}",
+                "$description": "[swiss · dark] motion.timing.ease → --cs-ease"
+              },
+              "base": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.dark.motion.duration}",
+                "$description": "[swiss · dark] motion.timing.base → --cs-dur"
+              },
+              "fast": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.dark.motion.duration-fast}",
+                "$description": "[swiss · dark] motion.timing.fast → --cs-dur-fast"
+              },
+              "slow": {
+                "$type": "duration",
+                "$value": "{semantic.swiss.dark.motion.duration-slow}",
+                "$description": "[swiss · dark] motion.timing.slow → --cs-dur-slow"
+              }
+            }
+          },
+          "type": {
+            "family": {
+              "sans": {
+                "$type": "fontFamily",
+                "$value": "{semantic.swiss.dark.typography.font-family}",
+                "$description": "[swiss · dark] type.family.sans → --cs-font"
+              },
+              "mono": {
+                "$type": "fontFamily",
+                "$value": "{semantic.swiss.dark.typography.font-family-mono}",
+                "$description": "[swiss · dark] type.family.mono → --cs-font-mono"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

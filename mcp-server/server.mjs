@@ -8,10 +8,13 @@
  * A zero-dependency Model Context Protocol server that speaks newline-delimited
  * JSON-RPC 2.0 over stdio. No API keys, no network calls, no npm install.
  *
- * Tools:
- *   - list_components   : browse the 10-component catalogue (5 Free / 5 Pro)
- *   - get_component     : fetch metadata + resolved snippet (HTML or React-Tailwind)
- *   - get_design_rules  : read the design rulebook (or one section of it)
+ * Tools (v0.2):
+ *   - list_components          : browse the 10-component catalogue (5 Free / 5 Pro)
+ *   - get_component            : fetch metadata + resolved snippet (HTML or React-Tailwind; includeTokens:false for TSX)
+ *   - get_design_rules         : read the design rulebook (or one section of it)
+ *   - get_tokens               : tokens.css / W3C DTCG JSON / raw token table (all 4 theme × mode blocks)
+ *   - recommend_design_system  : industry presets — recommended theme, palette, type pair, components, anti-patterns
+ *   - scaffold_design_system   : MASTER.md + pages/<page>.md templates for design-system/<project>/
  *
  * Run:      node server.mjs
  * Smoke:    node test/smoke-free.mjs
@@ -21,6 +24,7 @@ import { createInterface } from "node:readline";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { recommendDesignSystem, buildMasterMd, buildPageMd, isValidProject, isValidPage } from "./design_system.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SERVER_NAME = "ctrl-s-ui-mcp";
@@ -78,6 +82,20 @@ export function resolveSnippet(raw, theme, mode) {
     .replaceAll("{{THEME_LABEL}}", `${theme} · ${mode}`)
     .replaceAll("{{THEME}}", theme)
     .replaceAll("{{MODE}}", mode);
+}
+
+/** Remove the inlined token block from a React-Tailwind snippet (includeTokens:false).
+ *  The tokens then come from the global tokens.css (get_tokens({ format: "css" })). */
+export function stripReactTokens(raw) {
+  let out = String(raw);
+  out = out.replace(/\n?const TOKENS = `[\s\S]*?`;\n+/, "\n");
+  out = out.replace(/[ \t]*<style>\{TOKENS\}<\/style>\r?\n?/g, "");
+  const note = '// Tokens omitted (includeTokens: false). Load tokens.css once globally — MCP get_tokens({ format: "css" }) or Copy tokens.css in the preview Guide.';
+  const lines = out.split("\n");
+  let head = 0;
+  while (head < lines.length && /^\/\//.test(lines[head])) head++;
+  lines.splice(head, 0, note);
+  return lines.join("\n");
 }
 
 /* ------------------------------------------------------------------ */
@@ -209,6 +227,7 @@ function toolGetComponent(args = {}) {
     return { isError: true, text: `Invalid lang "${lang}". Use "en" or "ko".` };
   }
   const locked = comp.tier === "pro" || comp.locked === true;
+  const includeTokens = !(args.includeTokens === false || args.include_tokens === false);
 
   const meta = {
     id: comp.id,
@@ -248,6 +267,9 @@ function toolGetComponent(args = {}) {
   }
   const sampleLang = snippetKey.endsWith("Ko") || comp.tier !== "free" ? "ko" : "en";
   const tokens = getTokens(theme, mode);
+  const isReact = fmtKey !== "html";
+  const tokensIncluded = isReact ? includeTokens : true; // HTML snippets are self-contained (tokens live inside .cs-scope)
+  const snippetSource = isReact && includeTokens === false ? stripReactTokens(raw) : raw;
   const payload = {
     ...meta,
     locked: false,
@@ -256,16 +278,104 @@ function toolGetComponent(args = {}) {
     lang,
     sampleCopyLanguage: sampleLang,
     format: fmtKey === "html" ? "html" : "react-tailwind",
+    includeTokens: tokensIncluded,
     tokens,
     tokenCss: `[data-cs-theme="${theme}"][data-cs-mode="${mode}"] {\n${tokenCssLines(theme, mode)}\n}`,
-    snippet: resolveSnippet(raw, theme, mode),
+    snippet: resolveSnippet(snippetSource, theme, mode),
     notes: [
       "{{TOKENS}}, {{THEME_LABEL}}, {{THEME}} and {{MODE}} are already resolved in the snippet above.",
       "Sample copy language: " + (sampleLang === "en"
         ? "English demo strings (the default for the Free components; pass lang:\"ko\" for the Korean sample). Swap the strings for your own copy."
         : "Korean demo strings. Swap the strings for your own copy."),
       "The HTML snippet is self-contained markup + CSS + a small vanilla <script> (no external dependencies): paste it into an empty .html file and open it in a browser. The React snippet is the React/Tailwind equivalent: its token CSS is scoped to [data-cs-theme=\"…\"][data-cs-mode=\"…\"] and its root element carries the same data attributes, so several themes can sit on one page without collisions. Shadows are set inline (style={{ boxShadow: 'var(--cs-shadow)' }}) because Tailwind v3 reads shadow-[var(--cs-shadow)] as a shadow colour.",
+      tokensIncluded
+        ? "Zero-config mode (includeTokens: true, default): the React snippet inlines its token block, so it works pasted on its own. Using 2+ components on one page? Load tokens.css once globally (get_tokens({ format: \"css\" })) and call get_component with includeTokens:false to get the TSX without the duplicate token block."
+        : "Tokens omitted (includeTokens: false): load tokens.css once globally — get_tokens({ format: \"css\" }) — then every React component on the page reads the same --cs-* variables via [data-cs-theme][data-cs-mode].",
       "Before shipping, run get_design_rules({ section: 'checklist' }) and verify all 10 boxes.",
+    ],
+  };
+  return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
+}
+
+function toolGetTokens(args = {}) {
+  const format = String(args.format ?? "css").toLowerCase();
+  if (!["css", "dtcg", "json"].includes(format)) {
+    return { isError: true, text: `Invalid format "${args.format}". Use "css" (tokens.css), "dtcg" (W3C DTCG JSON) or "json" (raw token table).` };
+  }
+  if (format === "css") {
+    if (!registry.tokensCss) return { isError: true, text: "registry.json has no tokensCss field — rebuild with tools/build_registry.py." };
+    const payload = {
+      format: "css",
+      file: "tokens.css",
+      selectors: '[data-cs-theme="product"|"swiss"][data-cs-mode="light"|"dark"] (:root = product/light)',
+      blocks: THEMES.length * MODES.length,
+      tokensPerBlock: Object.keys(registry.tokens.product.light).length,
+      usage: "Save as tokens.css and import it once in your app (e.g. import \"./tokens.css\"). Then call get_component with format:\"react-tailwind\", includeTokens:false.",
+      css: registry.tokensCss,
+    };
+    return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
+  }
+  if (format === "dtcg") {
+    if (!registry.tokensDtcg) return { isError: true, text: "registry.json has no tokensDtcg field — rebuild with tools/build_registry.py." };
+    const payload = {
+      format: "dtcg",
+      file: "tokens.dtcg.json",
+      specification: "W3C Design Tokens Community Group (DTCG) — $value / $type, layers primitive → semantic → component",
+      tokensDtcg: registry.tokensDtcg,
+    };
+    return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
+  }
+  const theme = args.theme;
+  const mode = args.mode;
+  if (theme !== undefined && !THEMES.includes(theme)) return { isError: true, text: `Invalid theme "${theme}". Use one of: ${THEMES.join(", ")}` };
+  if (mode !== undefined && !MODES.includes(mode)) return { isError: true, text: `Invalid mode "${mode}". Use "light" or "dark".` };
+  const payload = {
+    format: "json",
+    themes: theme ? [theme] : THEMES,
+    modes: mode ? [mode] : MODES,
+    tokens: Object.fromEntries((theme ? [theme] : THEMES).map((th) => [th, Object.fromEntries((mode ? [mode] : MODES).map((md) => [md, registry.tokens[th][md]]))])),
+  };
+  return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
+}
+
+function toolRecommendDesignSystem(args = {}) {
+  const out = recommendDesignSystem(registry, args);
+  if (out.isError) return { isError: true, text: out.text };
+  const payload = {
+    ...out.payload,
+    next: "Pick a preset, then call get_tokens({ format: \"css\" }) once + get_component({ id, theme, includeTokens: false }), or scaffold_design_system to write design-system/<project>/MASTER.md.",
+  };
+  return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
+}
+
+function toolScaffoldDesignSystem(args = {}) {
+  const project = args.project ?? args.name;
+  if (!isValidProject(project)) {
+    return { isError: true, text: `Missing or invalid "project". Use lowercase letters, digits and hyphens (max 48 chars), e.g. "acme-dashboard".` };
+  }
+  const industry = args.industry ?? null;
+  if (industry && !(registry.industryPresets ?? []).some((p) => p.id === industry)) {
+    return { isError: true, text: `Unknown industry "${industry}". Valid: ${(registry.industryPresets ?? []).map((p) => p.id).join(", ")}` };
+  }
+  const theme = args.theme ?? (registry.industryPresets ?? []).find((p) => p.id === industry)?.theme ?? "product";
+  if (!THEMES.includes(theme)) return { isError: true, text: `Invalid theme "${theme}". Use one of: ${THEMES.join(", ")}` };
+  const pagesArg = args.pages ?? args.page ?? [];
+  const pages = (Array.isArray(pagesArg) ? pagesArg : String(pagesArg).split(",")).map((s) => String(s).trim()).filter(Boolean);
+  const bad = pages.filter((p) => !isValidPage(p));
+  if (bad.length) return { isError: true, text: `Invalid page name(s): ${bad.join(", ")}. Use lowercase letters, digits and hyphens.` };
+  const masterMd = buildMasterMd({ registry, project, industry, theme });
+  const pageFiles = Object.fromEntries(pages.map((pg) => [`design-system/${project}/pages/${pg}.md`, buildPageMd({ registry, project, industry, theme, page: pg })]));
+  const cli = `node mcp-server/init_design_system.mjs ${project}${industry ? ` --industry ${industry}` : ""} --theme ${theme}${pages.length ? ` --page ${pages.join(",")}` : ""}`;
+  const payload = {
+    project,
+    industry,
+    theme,
+    files: { [`design-system/${project}/MASTER.md`]: masterMd, ...pageFiles },
+    cliCommand: cli,
+    rules: [
+      "Write MASTER.md only if design-system/<project>/MASTER.md does not exist yet.",
+      "Never overwrite an existing MASTER.md unless the user explicitly approves it (the CLI refuses without --force and exits 2).",
+      "Page files are diffs against MASTER.md — list only what changes on that page.",
     ],
   };
   return { isError: false, text: JSON.stringify(payload, null, 2), structured: payload };
@@ -296,7 +406,7 @@ const TOOLS = [
   {
     name: "get_component",
     description:
-      "Get one Ctrl+S UI component: metadata, theme tokens, and a ready-to-paste snippet (format: html or react-tailwind) with tokens resolved for the chosen theme + mode. Free components return English sample copy by default (lang: \"ko\" for Korean). Pro components are always locked in this Free server and return a short note instead of a snippet.",
+      "Get one Ctrl+S UI component: metadata, theme tokens, and a ready-to-paste snippet (format: html or react-tailwind) with tokens resolved for the chosen theme + mode. Free components return English sample copy by default (lang: \"ko\" for Korean). Pro components are always locked in this Free server and return a short note instead of a snippet. React multi-component pages: load tokens.css once globally via get_tokens({ format: \"css\" }) and pass includeTokens:false to get clean TSX without the inlined token block (default includeTokens:true keeps zero-config snippets).",
     inputSchema: {
       type: "object",
       properties: {
@@ -305,8 +415,52 @@ const TOOLS = [
         mode: { type: "string", enum: MODES, default: "light" },
         format: { type: "string", enum: ["html", "react-tailwind"], default: "html" },
         lang: { type: "string", enum: ["en", "ko"], default: "en", description: "Sample copy language. The 5 Free components ship English demo copy by default and a Korean sample for lang=ko; Pro components ship Korean demo copy." },
+        includeTokens: { type: "boolean", default: true, description: "React-Tailwind only. true (default) = the snippet inlines its token block (zero-config). false = omit the token block and rely on the global tokens.css from get_tokens({ format: \"css\" })." },
       },
       required: ["id"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_tokens",
+    description:
+      "Get the Ctrl+S UI design tokens. format \"css\" returns tokens.css (all 4 theme × mode blocks, [data-cs-theme][data-cs-mode] selectors, load once globally); \"dtcg\" returns the W3C DTCG JSON (primitive → semantic → component, $value/$type, mode named in $description); \"json\" returns the raw token tables (optional theme/mode filter).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        format: { type: "string", enum: ["css", "dtcg", "json"], default: "css", description: "css = tokens.css string · dtcg = W3C DTCG JSON object · json = raw token tables." },
+        theme: { type: "string", enum: THEMES, description: "Only for format \"json\": filter to one theme." },
+        mode: { type: "string", enum: MODES, description: "Only for format \"json\": filter to one mode." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "recommend_design_system",
+    description:
+      "Recommend a Ctrl+S UI design system for an industry: recommended theme (product / swiss), palette accents, typography pair, key components and concrete anti-patterns. Pass industry (preset id) for one preset, query to keyword-match, or neither to list all presets.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        industry: { type: "string", enum: (registry.industryPresets ?? []).map((p) => p.id), description: "Industry preset id." },
+        query: { type: "string", description: "Keyword filter over id, name, Korean name and keywords (e.g. \"fintech\", \"뷰티\", \"docs\")." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "scaffold_design_system",
+    description:
+      "Return the Markdown for design-system/<project>/MASTER.md plus optional pages/<page>.md override files, generated from the recommended theme/industry preset, together with the CLI command (init_design_system.mjs). Existing MASTER.md files must never be overwritten without explicit user approval (the CLI refuses without --force).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project: { type: "string", description: "kebab-case project name, e.g. \"acme-dashboard\"." },
+        industry: { type: "string", enum: (registry.industryPresets ?? []).map((p) => p.id), description: "Optional industry preset id (sets the recommended theme)." },
+        theme: { type: "string", enum: THEMES, description: "Optional theme override (default: the preset's recommended theme, else product)." },
+        pages: { type: "array", items: { type: "string" }, description: "Optional page names to generate pages/<page>.md overrides for." },
+      },
+      required: ["project"],
       additionalProperties: false,
     },
   },
@@ -335,7 +489,8 @@ const TOOLS = [
 
 const SERVER_INSTRUCTIONS = [
   "Ctrl+S UI is a clean dual-theme component library with two themes: 'product' (Clean Product UI — 프로덕트, the default: 10–16px radii, soft 0 1px 2px rgba(0,0,0,.04) elevation, cubic-bezier(.22,1,.36,1) motion, #3182F6 accent in light mode) and 'swiss' (Editorial Monotone — 에디토리얼: 1px hairlines, 0–4px radii, zero shadows, one #2563EB accent).",
-  "Workflow: call list_components → get_design_rules(section='banned' | 'tokens' | 'checklist') → get_component for the snippet. Never introduce purple/indigo gradients, neon glow, nested rounded cards, fake SaaS badges, sparkle decorations or triangle chat tails.",
+  "Workflow: call list_components → get_design_rules(section='banned' | 'tokens' | 'checklist') → get_component for the snippet. For a multi-component React page, load get_tokens({ format: 'css' }) once globally and call get_component({ format: 'react-tailwind', includeTokens: false }) for each component; single-component pastes keep the default includeTokens:true. Never introduce purple/indigo gradients, neon glow, nested rounded cards, fake SaaS badges, sparkle decorations or triangle chat tails.",
+  "Design System Intelligence (v0.2): recommend_design_system({ industry | query }) returns an industry preset (recommended theme, palette, type pair, key components, anti-patterns); get_tokens({ format: 'dtcg' }) returns the W3C DTCG token JSON (primitive → semantic → component); scaffold_design_system({ project, industry, pages }) returns design-system/<project>/MASTER.md + pages/<page>.md templates — never overwrite an existing MASTER.md without explicit approval (the CLI init_design_system.mjs refuses without --force).",
 ].join(" ");
 
 function send(msg) {
@@ -365,6 +520,15 @@ function handleToolCall(params = {}) {
       break;
     case "get_design_rules":
       out = toolGetDesignRules(args);
+      break;
+    case "get_tokens":
+      out = toolGetTokens(args);
+      break;
+    case "recommend_design_system":
+      out = toolRecommendDesignSystem(args);
+      break;
+    case "scaffold_design_system":
+      out = toolScaffoldDesignSystem(args);
       break;
     default:
       return { rpcError: { code: -32602, message: `Unknown tool "${name}". Available: ${TOOLS.map((t) => t.name).join(", ")}` } };

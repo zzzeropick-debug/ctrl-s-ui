@@ -78,7 +78,7 @@
 | `--cs-dur-fast` / `--cs-dur` / `--cs-dur-slow` | `110ms` / `180ms` / `300ms` | 동일 | 모션 길이 |
 | `--cs-ease` | `cubic-bezier(.2,.7,.2,1)` | 동일 | 모션 커브 (단호하게, 오버슈트 없음) |
 
-### 2.2 `product` — Clean Product UI (Toss / Linear craft)
+### 2.2 `product` — Clean Product UI (Clean Product craft)
 
 부드럽게 층을 이룬 뉴트럴, **10–16px 모서리**, **0 1px 2px rgba(0,0,0,.04)**, 스프링 감각의 전환.
 
@@ -94,7 +94,7 @@
 | `--cs-line` | `#E3E7EC` | `#232830` | 헤어라인 (일반) |
 | `--cs-line-strong` | `#CBD2DB` | `#363D48` | 헤어라인 (강조) |
 | `--cs-field-border` | `#7C8797` | `#606C7D` | 입력 필드 테두리 — 표면 위 3.64:1(라이트)·3.37:1(다크), surface-2 위 3.30:1·3.10:1 (WCAG 1.4.11 3:1 이상) |
-| `--cs-accent` | `#3182F6` | `#4C91FF` | 브랜드 포인트 액센트 (토스 블루 · 인디케이터·포커스·선택용). 흰 글자 대비 3.71:1 — 큰 글자·UI 요소 한정, 본문 AA 미충족 |
+| `--cs-accent` | `#3182F6` | `#4C91FF` | 브랜드 포인트 액센트 (프로덕트 블루 · 인디케이터·포커스·선택용). 흰 글자 대비 3.71:1 — 큰 글자·UI 요소 한정, 본문 AA 미충족 |
 | `--cs-accent-ink` | `#FFFFFF` | `#05101F` | 액센트/CTA 채움 위 텍스트 |
 | `--cs-cta-bg` | `#2563EB` | `#4C91FF` | CTA·주요 버튼·말풍선 등 작은 accent-ink 글자가 올라가는 단색 채움 — 라이트 `#FFFFFF` 대비 **5.17:1 (명암비 AA 기준 4.5:1 충족)**, 다크 6.18:1 |
 | `--cs-accent-soft` | `#E7F1FF` | `#15263F` | 선택·호버 배경 |

@@ -3,9 +3,9 @@
 **Model Context Protocol stdio server** for the Ctrl+S UI clean dual-theme component library (Product & Editorial).
 Zero npm dependencies · zero API keys · zero network calls · Node ≥ 18 · newline-delimited JSON-RPC 2.0 over stdio.
 
-This is the **free** server: it exposes the 10-component catalogue, both themes' token tables and the full design rulebook, and returns ready-to-paste snippets for the **5 Free components**. The other 5 components are **Pro** — they appear in the catalogue with `locked: true` and return a short note instead of source code.
+This is the **free** server: it exposes the 10-component catalogue, both themes' token tables, the full design rulebook, ready-to-paste snippets for the **5 Free components**, plus the v0.2 Design System Intelligence tools — `get_tokens` (tokens.css + W3C DTCG JSON), `recommend_design_system` (6 industry presets with anti-patterns) and `scaffold_design_system` (MASTER.md + page overrides). The other 5 components are **Pro** — they appear in the catalogue with `locked: true` and return a short note instead of source code.
 
-> 한국어 요약: 무료 컴포넌트 5종의 스니펫과 토큰 표, 디자인 규칙서를 stdio MCP로 불러 쓰는 무의존성 서버입니다. Pro 5종은 목록에만 보이고 항상 잠금 상태로 응답합니다. `node server.mjs`로 실행하고 `node test/smoke-free.mjs`로 검증합니다.
+> 한국어 요약: 무료 컴포넌트 5종의 스니펫과 토큰 표, 디자인 규칙서, `tokens.css`·DTCG 토큰, 업종별 추천 프리셋, `MASTER.md` 생성 도구를 stdio MCP로 불러 쓰는 무의존성 서버입니다. Pro 5종은 목록에만 보이고 항상 잠금 상태로 응답합니다. `node server.mjs`로 실행하고 `node test/smoke-free.mjs`로 검증합니다.
 
 ---
 
@@ -14,10 +14,14 @@ This is the **free** server: it exposes the 10-component catalogue, both themes'
 ```bash
 cd mcp-server
 node server.mjs                 # speaks JSON-RPC 2.0 on stdin/stdout; logs on stderr
-node test/smoke-free.mjs        # 12-assertion leak / gating smoke test → PASS
-node server.mjs --version       # 0.1.3
+node test/smoke-free.mjs        # 15-assertion leak / gating smoke test → PASS
+node init_design_system.mjs --list   # industry presets
+node init_design_system.mjs acme-dash --industry fintech --page home,checkout
+node server.mjs --version       # 0.2.0
 node server.mjs --help          # usage
 ```
+
+> **Multi-component React pages:** load `tokens.css` once globally (`get_tokens({ format: "css" })` or the bundled `mcp-server/tokens.css`), then pull each component with `get_component({ format: "react-tailwind", includeTokens: false })`. Single-component pastes can keep the default `includeTokens: true`.
 
 No `npm install` is required (`"dependencies": {}`).
 
@@ -79,6 +83,7 @@ Returns id, index, name, tier, locked, category, tags, description, interaction 
 | `mode` | `"light" \| "dark"` | `"light"` | Color mode |
 | `format` | `"html" \| "react-tailwind"` | `"html"` | `html` = self-contained markup + CSS + a small inline vanilla `<script>` (paste into an empty .html file → works in a browser); `react-tailwind` = TSX with Tailwind arbitrary values |
 | `lang` | `"en" \| "ko"` | `"en"` | Sample copy language. The 5 Free components ship English demo copy by default (`html` / `reactTailwind`) and a Korean sample for `lang: "ko"` (`htmlKo` / `reactTailwindKo`). Pro components are locked in this free server and ship no snippets. Every snippet's header comment names its sample language |
+| `includeTokens` | `boolean` | `true` | `react-tailwind` only. `true` (default) inlines the token block for zero-config pastes; `false` omits `const TOKENS` + `<style>{TOKENS}</style>` so the component reads the global `tokens.css` |
 
 The snippet source contains four placeholders that the server resolves on the fly for the requested `theme`/`mode`:
 
@@ -119,6 +124,37 @@ Response (text content is pretty-printed JSON, also mirrored in `structuredConte
 For a Pro component, `locked` is `true`, there is **no** `snippet` field, and `message` explains that the component belongs to the Pro pack. The free server has no unlock flag and ships no Pro snippets.
 
 **Sample copy language:** the 5 Free snippets carry English demo strings by default; passing `lang: "ko"` returns the Korean sample (`htmlKo` / `reactTailwindKo`). The response includes `lang` and `sampleCopyLanguage`, and `notes` repeats which sample language the snippet uses. Swap the strings for your own copy.
+
+### 2b. `get_tokens`
+
+| Argument | Type | Default | Notes |
+|---|---|---|---|
+| `format` | `"css" \| "dtcg" \| "json"` | `"css"` | `css` = the `tokens.css` string (all 4 theme × mode blocks, `[data-cs-theme][data-cs-mode]` selectors, `:root` = product/light) · `dtcg` = W3C Design Tokens Community Group JSON (layers `primitive → semantic → component`, `$value` / `$type`, mode named in `$description`) · `json` = raw token tables |
+| `theme` / `mode` | `"product" \| "swiss"` / `"light" \| "dark"` | — | Only for `format: "json"`: filter the raw table |
+
+### 2c. `recommend_design_system`
+
+6 original industry presets — `fintech`, `beauty-commerce`, `b2b-saas`, `portfolio-editorial`, `wellness-lifestyle`, `developer-tooling`. Each returns the recommended theme (`product` / `swiss`), palette accents, typography pair, key components from the catalogue and concrete **anti-patterns** (e.g. no purple AI gradients on money screens, no body text under 12px).
+
+| Argument | Type | Notes |
+|---|---|---|
+| `industry` | preset id | One preset |
+| `query` | string | Keyword match over id, name, Korean name and keywords |
+
+Call it with neither argument to list all 6.
+
+### 2d. `scaffold_design_system`
+
+Returns the Markdown for `design-system/<project>/MASTER.md` plus optional `pages/<page>.md` overrides, the CLI command, and the never-overwrite rules (`init_design_system.mjs` refuses to overwrite an existing `MASTER.md` unless `--force` is passed).
+
+| Argument | Type | Notes |
+|---|---|---|
+| `project` | string (required) | kebab-case, e.g. `acme-dashboard` |
+| `industry` | preset id | Uses the preset's recommended theme |
+| `theme` | `"product" \| "swiss"` | Optional override |
+| `pages` | string[] | Page names → `pages/<page>.md` |
+
+CLI equivalent: `node init_design_system.mjs <project> --industry <id> --theme <product|swiss> --page home,checkout [--out dir] [--force]` — also `--list`, `--print`, `--help`.
 
 ### 3. `get_design_rules`
 
@@ -177,6 +213,11 @@ Full 37-token tables for light + dark live in `registry.json → tokens` and in 
   tierPolicy { free: [5 ids], pro: [5 ids] },
   themes { swiss { name, nameKo, summary, summaryKo }, product { … } },
   tokens { swiss { light {--cs-*}, dark {…} }, product { light {…}, dark {…} } },
+  tokensCss,
+  tokensDtcg { primitive, semantic { product|swiss → light|dark }, component { product|swiss → light|dark } },
+  industryPresets [ { id, name, nameKo, keywords[], theme, themeReason, themeReasonKo, accentName, accentNameKo,
+                      palette { accent, accentDark, cta, paper, ink, positive, danger }, typography[], typographyKo[],
+                      components[], antiPatterns[], antiPatternsKo[] } × 6 ],
   scales { spacing, type, motion },
   designRules { file: "../DESIGN_RULES.md", sections: ["banned","tokens","craft","motion","copy","checklist"] },
   components [ { id, index, name, nameKo, tier, category, tags[], description, descriptionKo,
@@ -208,10 +249,14 @@ node test/smoke-free.mjs
 
 ```text
 mcp-server/
-├── package.json          # name ctrl-s-ui-mcp, type module, bin ctrl-s-ui-mcp, zero deps
-├── server.mjs            # stdio JSON-RPC 2.0 server (3 tools, Pro always locked)
-├── registry.json         # 5 Free components × 2 snippet formats + all 10 metadata + tokens
-├── test/smoke-free.mjs   # 12-assertion leak / gating test
+├── package.json          # name ctrl-s-ui-mcp, type module, bin ctrl-s-ui-mcp + ctrl-s-ui-init, zero deps
+├── server.mjs            # stdio JSON-RPC 2.0 server (6 tools, Pro always locked)
+├── design_system.mjs     # MASTER.md / page-override generator helpers
+├── init_design_system.mjs# CLI: design-system/<project>/MASTER.md + pages/<page>.md (refuses overwrite without --force)
+├── registry.json         # 5 Free components × 2 snippet formats + all 10 metadata + tokens + presets
+├── tokens.css            # standalone tokens (4 theme × mode blocks, [data-cs-theme][data-cs-mode])
+├── tokens.dtcg.json      # W3C DTCG JSON (primitive → semantic → component)
+├── test/smoke-free.mjs   # 15-assertion leak / gating smoke test
 └── README.md
 ```
 

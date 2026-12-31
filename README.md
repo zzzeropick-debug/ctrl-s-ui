@@ -4,22 +4,25 @@
 
 Ctrl+S UI is a small, opinionated UI component library built on one set of `--cs-*` design tokens. Switch `data-theme` and the same components move between two deliberately different voices; switch `data-mode` and they flip to dark. Every HTML snippet is self-contained (CSS + a tiny vanilla `<script>`, no dependencies) — paste it into an empty `.html` file and it runs.
 
-> **This repository ships the free tier (v0.1.3):** **5 Free components** (HTML + React/Tailwind snippets, English and Korean sample copy), the **free MCP server** (3 tools, zero dependencies), the complete **design rulebook** (`DESIGN_RULES.md`), and a **single-file offline preview** (`preview/index.html`).
+> **This repository ships the free tier (v0.2.0):** **5 Free components** (HTML + React/Tailwind snippets, English and Korean sample copy), the **free MCP server** (6 tools, zero dependencies), the complete **design rulebook** (`DESIGN_RULES.md`), a **single-file offline preview** (`preview/index.html`) plus a **static web preview** (`preview-web/`), and the v0.2 **Design System Intelligence** kit — `tokens.css` + W3C DTCG token JSON, **6 industry presets with anti-patterns**, and a `MASTER.md` + page-override generator.
 > The other 5 components are **Pro**, and the **Pro Blocks v0.2** finished screens are in design preview — see [Pro & Pro Blocks v0.2](#pro--pro-blocks-v02). **Pro is coming soon.**
 
 ---
 
-## At a glance (v0.1.3)
+## At a glance (v0.2.0)
 
 | | |
 |---|---|
-| Version | `0.1.3` (free tier) |
+| Version | `0.2.0` (free tier) |
 | Components in the catalogue | **10** — **5 Free** · **5 Pro** |
 | Free snippets | **20** — 5 components × 2 formats (`html`, `react-tailwind`) × 2 sample languages (English default, Korean via `lang: "ko"`) |
 | Themes × modes | 2 themes — **Clean Product UI** (`product`) and **Editorial Monotone** (`swiss`) — × 2 modes (light, dark) = 4 token blocks |
 | Design tokens | **37** `--cs-*` custom properties per theme × mode |
 | Rulebook | `DESIGN_RULES.md` — **15 banned patterns (B01–B15)**, token tables, motion, copy tone, 10-box ship checklist (English + Korean) |
-| MCP server | `ctrl-s-ui-mcp` `0.1.3` · Node ≥ 18 · zero dependencies · 3 tools |
+| MCP server | `ctrl-s-ui-mcp` `0.2.0` · Node ≥ 18 · zero dependencies · **6 tools** |
+| Token artefacts | `tokens.css` (4 blocks) · `tokens.dtcg.json` (W3C DTCG, `primitive → semantic → component`) · `includeTokens: false` for React |
+| Design System Intelligence | 6 industry presets + anti-patterns · `MASTER.md` + `pages/<page>.md` generator (never overwrites without `--force`) |
+| Preview | `preview/index.html` offline single file · `preview-web/` static hosting build (index.html < 50 KB, hashed-by-version assets, font preload) |
 | Licence | MIT for the free-tier code and docs · fonts under SIL OFL 1.1 |
 
 ---
@@ -34,11 +37,18 @@ Ctrl+S UI is a small, opinionated UI component library built on one set of `--cs
 ├── FONT_LICENSE_OFL.txt     SIL OFL 1.1 notice for the embedded font subsets
 ├── preview/
 │   └── index.html           single-file offline preview (fonts, tokens, snippets inline)
+├── preview-web/             static hosting build (GitHub Pages ready)
+│   ├── index.html           markup + links only (< 50 KB)
+│   └── assets/              app.css · tokens.css · app.js · registry.json · fonts/*.woff2
 ├── mcp-server/
-│   ├── server.mjs           stdio JSON-RPC 2.0 MCP server (zero dependencies)
-│   ├── registry.json        10 components' metadata, tokens, 5 Free snippet sets
+│   ├── server.mjs           stdio JSON-RPC 2.0 MCP server (zero dependencies, 6 tools)
+│   ├── design_system.mjs    MASTER.md / page-override generator helpers
+│   ├── init_design_system.mjs  CLI: design-system/<project>/MASTER.md + pages/<page>.md
+│   ├── registry.json        10 components' metadata, tokens, 5 Free snippet sets, tokensCss, tokensDtcg, presets
+│   ├── tokens.css           standalone tokens (2 themes × 2 modes)
+│   ├── tokens.dtcg.json     W3C Design Tokens Community Group JSON (3 layers)
 │   ├── package.json         ctrl-s-ui-mcp · type: module · bin · zero deps
-│   ├── test/smoke-free.mjs  12-assertion leak / gating smoke test
+│   ├── test/smoke-free.mjs  16-assertion leak / gating smoke test
 │   └── README.md            MCP setup and tool reference
 └── docs/
     ├── ctrls_ui_demo.mp4    15-second real-click demo
@@ -66,6 +76,11 @@ Ctrl+S UI is a small, opinionated UI component library built on one set of `--cs
 ### 1. Open the preview
 
 Open `preview/index.html` — one file, offline, no server or build step. It opens in **Clean Product UI · light · English**; Editorial, dark and Korean (`한국어`) are one click away. In the free build the 5 Free components are live with working **Copy code**; Pro cards show the live demo only (no snippet is shipped).
+
+- **State is remembered.** Theme, mode, language and view live in the URL (`?theme=swiss&mode=dark&lang=ko&view=guide`) and in `localStorage` (`cs-ui-prefs`): URL → saved → OS dark mode. A tiny inline boot script sets the theme before CSS paints, so there is no flash of the wrong theme.
+- **`preview-web/`** is the same preview as static files for hosting (GitHub Pages / Vercel): `index.html` under 50 KB, versioned `assets/app.js`, `assets/tokens.css`, `assets/registry.json` and preloaded `assets/fonts/*.woff2`.
+- **React without duplicate tokens.** On a React card, switch to `React` and untick *Inline tokens* to copy TSX without the inlined token block, then load `tokens.css` (Guide step 3 → **Copy tokens.css**) once globally. Default stays zero-config (`includeTokens: true`).
+- **Guide → Industry presets.** Six original presets map an industry to a recommended theme, palette, type pair, key components and anti-patterns; one click previews that theme.
 
 ### 2. Run the free MCP server
 
@@ -112,10 +127,25 @@ Full setup notes and tool reference: [`mcp-server/README.md`](./mcp-server/READM
 | Tool | Arguments | Returns |
 |---|---|---|
 | `list_components` | `tier?` (`all` · `free` · `pro`), `query?`, `theme?` (`product` · `swiss`) | The catalogue: id, name, tier, category, tags, description, interaction notes. No snippet code. |
-| `get_component` | `id`, `theme?`, `mode?` (`light` · `dark`), `format?` (`html` · `react-tailwind`), `lang?` (`en` · `ko`, default `en`) | Metadata, the resolved `--cs-*` token block and a ready-to-paste snippet. Free components return the snippet; Pro components always come back `locked: true`. |
+| `get_component` | `id`, `theme?`, `mode?` (`light` · `dark`), `format?` (`html` · `react-tailwind`), `lang?` (`en` · `ko`, default `en`), `includeTokens?` (default `true`) | Metadata, the resolved `--cs-*` token block and a ready-to-paste snippet. Free components return the snippet; Pro components always come back `locked: true`. `includeTokens: false` (React only) omits the inlined token block for multi-component pages. |
+| `get_tokens` | `format?` (`css` · `dtcg` · `json`), `theme?`, `mode?` | `css` = `tokens.css` (4 blocks) · `dtcg` = W3C DTCG JSON (`primitive → semantic → component`, `$value`/`$type`, mode in `$description`) · `json` = raw token table. |
+| `recommend_design_system` | `industry?`, `query?` | Industry presets: recommended theme, palette, type pair, key components and anti-patterns (EN + KO). |
+| `scaffold_design_system` | `project`, `industry?`, `theme?`, `pages?` | Markdown for `design-system/<project>/MASTER.md` + `pages/<page>.md`, the CLI command and the never-overwrite rules. |
 | `get_design_rules` | `section?` (`all` · `banned` · `tokens` · `craft` · `motion` · `copy` · `checklist`) | The matching section of `DESIGN_RULES.md`. |
 
-A good agent loop: `list_components({ tier: "free" })` → `get_design_rules({ section: "banned" })` and `tokens` → `get_component({ id: "command-palette", theme: "product", mode: "light", format: "react-tailwind" })` → paste, then check the 10-box `checklist`.
+A good agent loop: `list_components({ tier: "free" })` → `get_design_rules({ section: "banned" })` and `tokens` → `recommend_design_system({ query: "your industry" })` → `get_component({ id: "command-palette", theme: "product", mode: "light", format: "react-tailwind" })` → paste, then check the 10-box `checklist`.
+
+**React page with 2+ components:** `get_tokens({ format: "css" })` once (or `mcp-server/tokens.css`), then `get_component({ id, format: "react-tailwind", includeTokens: false })` for each component.
+
+### 4. Generate a design system (`MASTER.md`)
+
+```bash
+cd mcp-server
+node init_design_system.mjs acme-dash --industry fintech --page home,checkout
+# → design-system/acme-dash/MASTER.md + design-system/acme-dash/pages/{home,checkout}.md
+node init_design_system.mjs acme-dash --industry fintech   # refuses to overwrite MASTER.md (exit 2) unless --force
+node init_design_system.mjs --list                          # 6 industry presets
+```
 
 ---
 
@@ -148,7 +178,7 @@ Pro will add the other 5 components (`billing-toggle`, `kanban-card`, `chat-bubb
 |---|---|---|
 | Components | 5 Free | All 10 — adds `billing-toggle`, `kanban-card`, `chat-bubbles`, `confirm-sheet`, `smart-input` |
 | Snippets | HTML + React/Tailwind for the 5 Free · English default, Korean `lang: "ko"` | HTML + React/Tailwind for all 10 |
-| MCP server | Free server: 3 tools, Pro components locked | Announced at launch |
+| MCP server | Free server: 6 tools (components, tokens, presets, MASTER.md), Pro components locked | Announced at launch |
 | Finished screens | — | **Pro Blocks v0.2** (in design preview) |
 | Licence | MIT for free-tier code and docs | Separate commercial licence — announced at launch |
 
@@ -176,7 +206,7 @@ The design preview was checked with **132 automated assertions** — 0 console e
 
 ---
 
-## What's checked (v0.1.3 free build)
+## What's checked (v0.2.0 free build)
 
 | Check | Result |
 |---|---|
@@ -184,10 +214,11 @@ The design preview was checked with **132 automated assertions** — 0 console e
 | Free snippets opened alone in a blank page + Copy code equals MCP output | 44 / 44 pass |
 | Free React/Tailwind snippets — real Tailwind CSS v3 build | 21 / 21 combos pass |
 | Free React snippets — TSX syntax + React 18 mount | 17 / 17 pass |
-| Free MCP server smoke test (`mcp-server/test/smoke-free.mjs`) | 12 / 12 pass — 0 Pro snippet bytes, Pro always locked |
+| Free MCP server smoke test (`mcp-server/test/smoke-free.mjs`) | 16 / 16 pass — 0 Pro snippet bytes, Pro always locked |
 | Free bundle audit — file inventory, Pro snippet leak check, Playwright | 41 / 41 pass · 0 Pro snippets |
 | Re-review checks — axe-core 4.14.1 (8 screens: 4 theme × mode × Components/Guide), reduced-motion scroll paths (1440 px, 390 px), version consistency | 59 / 59 pass — 0 `label-content-name-mismatch`, 0 WCAG-tagged violations, both scroll paths instant under reduced motion |
-| Re-review checks — v0.1.3 patch pass (i18n channel name, initial EN HTML, modal scroll lock, 4 snippet fixes, version, PNG) | 132 / 132 pass — 0 Hangul in the initial EN DOM, 0 WCAG-tagged axe violations (EN + KO), 0 legacy scroll-lock paths |
+| Review-patch regression (i18n channel name, initial EN HTML, overlay scroll lock, 4 snippet fixes, version, PNG) | 133 / 133 pass — 0 Hangul in the initial EN DOM, 0 WCAG-tagged axe violations (EN + KO), 0 legacy scroll-lock paths |
+| v0.2 feature verification (`tools/verify_v020_features.py`) — overlay stack, URL/localStorage/OS dark mode + FOUC guard, tokens.css + includeTokens:false, web target, DTCG JSON, presets, MASTER.md CLI, c02.p1, axe on preview-web | 186 / 186 pass — 0 WCAG-tagged axe violations on preview-web (EN + KO, 16 screens) |
 | Console errors / external requests / horizontal overflow (1440 px, 390 px) | 0 |
 | Automated contrast check — every visible text node in the preview, 4 theme × mode blocks | meets the AA ratio (≥ 4.5:1 normal, ≥ 3:1 large) · lowest 4.60:1 · 0 failures — contrast measurement only, not a full WCAG conformance audit |
 | Automated contrast check — text-field border (`--cs-field-border`, WCAG 1.4.11 3:1 ratio) | lowest 3.10:1 · 0 failures |
@@ -203,4 +234,4 @@ The design preview was checked with **132 automated assertions** — 0 console e
 - **Works with any MCP client** that speaks stdio JSON-RPC 2.0 (protocol `2025-06-18`, also `2025-03-26` and `2024-11-05`).
 - **Not affiliated** with any app or brand it may draw inspiration from.
 
-*Ctrl+S UI · v0.1.3 free tier*
+*Ctrl+S UI · v0.2.0 free tier*

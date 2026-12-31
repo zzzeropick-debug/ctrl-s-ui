@@ -42,7 +42,7 @@ const PRO_FINGERPRINTS = [
   "Ctrl+S UI · 09",
 ];
 const FREE_FINGERPRINTS = ["cs-palette", "cs-tabs", "cs-toast", "cs-spark", "cs-skeleton"];
-const TEXT_EXT = new Set(["md", "json", "mjs", "js", "html"]);
+const TEXT_EXT = new Set(["md", "json", "mjs", "js", "html", "css"]);
 
 const child = spawn(process.execPath, [SERVER], { stdio: ["pipe", "pipe", "pipe"] });
 const rl = createInterface({ input: child.stdout });
@@ -157,11 +157,12 @@ async function main() {
   const flagKeys = propKeys.filter((k) => k.toLowerCase().includes("pro"));
   const schemaText = JSON.stringify(tools);
   check(
-    "tools/list: 3 tools, get_component has no Pro unlock flag, theme defaults to product",
-    names.length === 3 &&
-      ["list_components", "get_component", "get_design_rules"].every((n) => names.includes(n)) &&
+    "tools/list: 6 tools, get_component has no Pro unlock flag, theme defaults to product",
+    names.length === 6 &&
+      ["list_components", "get_component", "get_design_rules", "get_tokens", "recommend_design_system", "scaffold_design_system"].every((n) => names.includes(n)) &&
       flagKeys.length === 0 &&
       props.theme?.default === "product" &&
+      props.includeTokens?.default === true &&
       !/includePro|include_pro|license key/i.test(schemaText),
     `props=[${propKeys.join(",")}], theme default=${props.theme?.default}, pro-like keys=${flagKeys.length}`
   );
@@ -225,6 +226,24 @@ async function main() {
       toastSnip.length > 500 &&
       containsAny(toastSnip, PRO_FINGERPRINTS).length === 0,
     `${toastSnip.length} chars`
+  );
+
+  // 7b. includeTokens:false → clean TSX without the inlined token block (tokens come from tokens.css)
+  const toastNoTok = parseToolJson(
+    await callTool(81, "get_component", { id: "toast-stack", theme: "product", mode: "light", format: "react-tailwind", includeTokens: false })
+  );
+  const noTokSnip = toastNoTok?.snippet ?? "";
+  check(
+    "get_component(includeTokens:false, react-tailwind) omits `const TOKENS` + <style>{TOKENS}</style>, keeps valid TSX",
+    toastNoTok?.includeTokens === false &&
+      toast?.includeTokens === true &&
+      !noTokSnip.includes("const TOKENS") &&
+      !noTokSnip.includes("<style>{TOKENS}</style>") &&
+      !noTokSnip.includes("{{TOKENS}}") &&
+      noTokSnip.includes('data-cs-theme="product"') &&
+      noTokSnip.includes("includeTokens: false") &&
+      noTokSnip.length < toastSnip.length - 1000,
+    `${toastSnip.length} → ${noTokSnip.length} chars`
   );
 
   // 8. get_component Pro → locked, upsell note, never a snippet
@@ -359,6 +378,54 @@ async function main() {
       }) &&
       /ready/.test(stderrText),
     `${rawOut.length} stdout lines (${outText.length} chars) scanned, stderr: ${stderrText.trim().split("\n").pop()}`
+  );
+
+  // 13. get_tokens — tokens.css + W3C DTCG JSON
+  const tokCss = parseToolJson(await callTool(901, "get_tokens", { format: "css" }));
+  const tokDtcg = parseToolJson(await callTool(902, "get_tokens", { format: "dtcg" }));
+  const dt = tokDtcg?.tokensDtcg ?? {};
+  const cssBlocks = ((tokCss?.css ?? "").match(/\[data-cs-theme="[a-z]+"\]\[data-cs-mode="[a-z]+"\] \{/g) || []).length;
+  check(
+    "get_tokens: css → tokens.css (4 theme×mode blocks, 37 tokens each); dtcg → primitive → semantic → component with $value/$type",
+    tokCss?.format === "css" &&
+      cssBlocks === 4 &&
+      (tokCss?.css ?? "").includes("--cs-accent: #3182F6;") &&
+      !containsAny(JSON.stringify(tokCss), PRO_FINGERPRINTS).length &&
+      dt.semantic?.product?.light?.color?.accent?.$type === "color" &&
+      dt.semantic?.product?.dark?.$description?.includes("dark") &&
+      typeof dt.primitive?.color === "object" &&
+      typeof dt.component?.product?.light?.button?.primary?.background?.$value === "string",
+    `css ${(tokCss?.css ?? "").length} chars · dtcg layers=${Object.keys(dt).filter((k) => !k.startsWith("$")).join("/")}`
+  );
+
+  // 14. recommend_design_system — 6 industry presets with anti-patterns
+  const recAll = parseToolJson(await callTool(903, "recommend_design_system", {}));
+  const recFin = parseToolJson(await callTool(904, "recommend_design_system", { industry: "fintech" }));
+  const presets = recAll?.presets ?? [];
+  check(
+    "recommend_design_system: 6 industry presets, each with theme + palette + typography + components + anti-patterns",
+    recAll?.count >= 6 &&
+      presets.every((p) => ["product", "swiss"].includes(p.theme) && p.palette?.accent && p.typography?.length >= 2 && p.components?.length >= 3 && p.antiPatterns?.length >= 3 && p.antiPatternsKo?.length === p.antiPatterns.length) &&
+      recFin?.count === 1 &&
+      recFin.presets[0].id === "fintech" &&
+      recFin.presets[0].theme === "product" &&
+      recFin.presets[0].antiPatterns.join(" ").toLowerCase().includes("gradient"),
+    `${recAll?.count} presets: ${presets.map((p) => p.id).join(", ")}`
+  );
+
+  // 15. scaffold_design_system — MASTER.md + pages template + CLI guidance
+  const scaf = parseToolJson(await callTool(905, "scaffold_design_system", { project: "smoke-app", industry: "b2b-saas", pages: ["home"] }));
+  const master = scaf?.files?.["design-system/smoke-app/MASTER.md"] ?? "";
+  const page = scaf?.files?.["design-system/smoke-app/pages/home.md"] ?? "";
+  check(
+    "scaffold_design_system: returns MASTER.md + pages/<page>.md, the CLI command and the never-overwrite rule",
+    master.includes("# MASTER.md — smoke-app") &&
+      master.includes("Anti-patterns") &&
+      master.includes("--cs-accent") &&
+      page.includes("Inherits: `../MASTER.md`") &&
+      String(scaf?.cliCommand ?? "").includes("init_design_system.mjs smoke-app") &&
+      (scaf?.rules ?? []).join(" ").includes("--force"),
+    `${(master + page).length} chars · cli: ${scaf?.cliCommand}`
   );
 
   child.stdin.end();

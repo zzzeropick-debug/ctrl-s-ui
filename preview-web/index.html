@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en" data-theme="product" data-mode="light" data-lang="en" data-view="components">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script id="cs-boot">/* boot — set theme/mode/lang before CSS paints (zero FOUC): URL ?query → localStorage cs-ui-prefs → OS dark mode */
+(function(){var d=document.documentElement,q={},s=null,i;try{s=JSON.parse(localStorage.getItem('cs-ui-prefs')||'null')}catch(e){}try{location.search.replace(/[?&]([^=&]+)=([^&]*)/g,function(_,k,v){q[k]=decodeURIComponent(v)})}catch(e){}s=(s&&typeof s==='object')?s:{};
+var ok=function(v,list){return list.indexOf(v)!==-1},pick=function(k,list){return ok(q[k],list)?q[k]:(ok(s[k],list)?s[k]:null)};
+var theme=pick('theme',['swiss','product'])||'product',lang=pick('lang',['ko','en'])||'en',view=pick('view',['components','guide'])||'components';
+var mode=pick('mode',['light','dark'])||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+d.dataset.theme=theme;d.dataset.mode=mode;d.dataset.lang=lang;d.dataset.view=view;d.lang=lang;})();
+</script>
+<meta name="color-scheme" content="light dark">
+<title>Ctrl+S UI — Free UI Components + Free MCP Server</title>
+<meta name="description" content="Ctrl+S UI · Clean dual-theme UI components (Product & Editorial) — free preview (5 Free components + free MCP server)">
+<link rel="preload" href="assets/fonts/inter-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css?v=0.2.0">
+<link rel="stylesheet" href="assets/app.css?v=0.2.0">
+</head>
+<body>
+<a class="skip" href="#components" data-i18n="skip">Skip to content</a>
+<header class="topbar">
+<div class="topbar__inner">
+<a class="brand" href="#top">
+<span class="brand__mark" aria-hidden="true">S</span>
+<span class="brand__text">
+<span class="brand__name">Ctrl+S UI</span>
+<span class="brand__sub" data-i18n="brand.sub">Dual-Theme UI Kit · 10 Components</span>
+</span>
+</a>
+<div class="topbar__controls">
+<div class="seg seg--view" id="viewSeg" role="group" aria-label="View" data-i18n-aria="view.label">
+<span class="seg__thumb" aria-hidden="true"></span>
+<button class="seg__btn is-active" type="button" data-view-set="components" aria-pressed="true" data-i18n="view.components">Components</button>
+<button class="seg__btn" type="button" data-view-set="guide" aria-pressed="false" data-i18n="view.guide">Guide</button>
+</div>
+<div class="seg" id="themeSeg" role="group" aria-label="Theme" data-i18n-aria="theme.label">
+<span class="seg__thumb" aria-hidden="true"></span>
+<button class="seg__btn" type="button" data-theme-set="swiss" aria-pressed="false" data-i18n="theme.editorial">Editorial</button>
+<button class="seg__btn is-active" type="button" data-theme-set="product" aria-pressed="true" data-i18n="theme.product">Product</button>
+</div>
+<div class="seg seg--lang" id="langSeg" role="group" aria-label="Language">
+<span class="seg__thumb" aria-hidden="true"></span>
+<button class="seg__btn" type="button" data-lang-set="ko" aria-pressed="false">KR</button>
+<button class="seg__btn is-active" type="button" data-lang-set="en" aria-pressed="true">EN</button>
+</div>
+<button class="modebtn" id="modeBtn" type="button" aria-pressed="false">
+<svg id="modeIcon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.6v1.7M8 12.7v1.7M1.6 8h1.7M12.7 8h1.7M3.5 3.5l1.2 1.2M11.3 11.3l1.2 1.2M12.5 3.5l-1.2 1.2M4.7 11.3l-1.2 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+<span data-i18n="mode.light">Light</span>
+</button>
+</div>
+</div>
+</header>
+<main id="top">
+<div class="view" id="viewComponents" data-view-panel="components">
+<section class="hero" id="hero">
+<div class="hero__inner">
+<div class="hero__copy">
+<p class="kicker" data-i18n="hero.kicker">CTRL+S UI · 5 FREE COMPONENTS · FREE MCP INCLUDED</p>
+<h1 class="hero__title" data-i18n="hero.title">Clean UI,
+ready to use.</h1>
+<p class="hero__lead" data-i18n="hero.lead"></p>
+<div class="hero__actions">
+<button class="btn btn--primary" id="heroPaletteBtn" type="button">
+<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+<span data-i18n="hero.palette">Open command palette</span>
+<kbd>⌘K</kbd>
+</button>
+<a class="btn btn--ghost" href="#components" id="heroBrowse" data-i18n="hero.browse">Browse all 10</a>
+</div>
+<ul class="hero__facts">
+<li><strong>10</strong><span data-i18n="hero.fact.components">components</span></li>
+<li><strong>2×2</strong><span data-i18n="hero.fact.modes">themes × modes</span></li>
+<li><strong>5/5</strong><span data-i18n="hero.fact.tiers">Free / Pro</span></li>
+<li><strong>37</strong><span data-i18n="hero.fact.tokens">tokens / theme</span></li>
+</ul>
+</div>
+<aside class="spec" aria-label="Live tokens">
+<div class="spec__head">
+<span class="spec__eyebrow">LIVE TOKENS</span>
+<span class="spec__theme" id="specTheme">Clean Product UI</span>
+</div>
+<dl class="spec__list">
+<div><dt data-i18n="spec.paper">Paper</dt><dd><span class="swatch" id="swPaper"></span><span class="val" id="spPaper">#F2F4F7</span></dd></div>
+<div><dt data-i18n="spec.surface">Surface</dt><dd><span class="swatch" id="swSurface"></span><span class="val" id="spSurface">#FFFFFF</span></dd></div>
+<div><dt data-i18n="spec.accent">Accent</dt><dd><span class="swatch" id="swAccent"></span><span class="val" id="spAccent">#3182F6</span></dd></div>
+<div><dt data-i18n="spec.cta">CTA fill</dt><dd><span class="swatch" id="swCta"></span><span class="val" id="spCta">#2563EB</span></dd></div>
+<div><dt data-i18n="spec.radius">Radius</dt><dd><span class="val" id="spRadius">12px / 16px</span></dd></div>
+<div><dt data-i18n="spec.elevation">Elevation</dt><dd><span class="val" id="spShadow">0 1px 2px rgba(0,0,0,.04)</span></dd></div>
+<div><dt data-i18n="spec.motion">Motion</dt><dd><span class="val" id="spMotion">260ms · cubic-bezier(.22,1,.36,1)</span></dd></div>
+</dl>
+</aside>
+</div>
+</section>
+<section class="components" id="components">
+<header class="components__head">
+<h2 data-i18n="grid.title">Ten components</h2>
+<p data-i18n="grid.sub"></p>
+</header>
+<div class="grid" id="grid">
+<!-- 01 Command Palette (Free) -->
+<section class="comp" id="c01" data-comp="command-palette" data-tier="free">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">01</span>
+<div>
+<h3 class="comp__title" data-i18n="c01.title"></h3>
+<p class="comp__sub" data-i18n="c01.sub"></p>
+</div>
+</div>
+<span class="tier tier--free" data-i18n="tier.free">Free</span>
+</header>
+<div class="comp__stage">
+<div class="c01-bar">
+<button class="btn btn--sm btn--ghost" type="button" id="c01Open"><kbd>⌘K</kbd><span data-i18n="c01.open"></span></button>
+<p class="c01-result" id="c01Result" aria-live="polite"></p>
+</div>
+<div class="c01-projects" id="projectChips" hidden>
+<span class="c01-projects__label" data-i18n="np.recent">Recent projects</span>
+<span class="c01-projects__list" id="projectChipList" aria-live="polite"></span>
+</div>
+<div class="palette-slot">
+<div class="palette" id="palette" role="group" aria-label="Command palette">
+<div class="palette__bar">
+<svg class="palette__search" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+<input class="palette__input" id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search commands…" data-i18n-placeholder="c01.placeholder" aria-label="Search commands"/>
+<kbd>ESC</kbd>
+</div>
+<div class="palette__scroll" id="paletteScroll">
+<div class="palette__list" id="paletteList" role="listbox" aria-label="Commands"></div>
+</div>
+<div class="palette__foot">
+<span><b>↑↓</b><span data-i18n="c01.hintMove"></span></span>
+<span><b>↵</b><span data-i18n="c01.hintSelect"></span></span>
+<span><b>esc</b><span data-i18n="c01.hintClose"></span></span>
+</div>
+</div>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c01.desc"></p>
+<div class="comp__bar">
+<div class="comp__tools">
+<div class="fmt" role="group" aria-label="Code format">
+<button class="fmt__btn is-active" type="button" data-fmt="html" aria-pressed="true">HTML</button>
+<button class="fmt__btn" type="button" data-fmt="react" aria-pressed="false">React</button>
+</div>
+<label class="toktoggle" hidden><input type="checkbox" data-tok-toggle checked><span data-i18n="copy.inlineTokens">Inline tokens</span></label>
+</div>
+<button class="btn btn--copy" type="button" data-copy="command-palette">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- 02 Segmented Tabs with Sliding Indicator (Free) -->
+<section class="comp" id="c02" data-comp="segmented-tabs" data-tier="free">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">02</span>
+<div>
+<h3 class="comp__title" data-i18n="c02.title"></h3>
+<p class="comp__sub" data-i18n="c02.sub"></p>
+</div>
+</div>
+<span class="tier tier--free" data-i18n="tier.free">Free</span>
+</header>
+<div class="comp__stage">
+<div class="tabs" id="tabs">
+<div class="tabs__list" role="tablist" aria-label="Component details" id="tabsList">
+<button class="tabs__tab" type="button" role="tab" id="tab0" aria-selected="true" aria-controls="tabpanel0" tabindex="0" data-tab="0" data-i18n="c02.tab.overview"></button>
+<button class="tabs__tab" type="button" role="tab" id="tab1" aria-selected="false" aria-controls="tabpanel1" tabindex="-1" data-tab="1" data-i18n="c02.tab.tokens"></button>
+<button class="tabs__tab" type="button" role="tab" id="tab2" aria-selected="false" aria-controls="tabpanel2" tabindex="-1" data-tab="2" data-i18n="c02.tab.motion"></button>
+<span class="tabs__indicator" id="tabsIndicator" aria-hidden="true"></span>
+</div>
+<div class="tabs__panel is-active" role="tabpanel" id="tabpanel0" aria-labelledby="tab0" data-panel="0">
+<p data-i18n="c02.p1.product" id="tabPanelOverviewText"></p>
+</div>
+<div class="tabs__panel" role="tabpanel" id="tabpanel1" aria-labelledby="tab1" data-panel="1">
+<div class="tabs__kv"><span data-i18n="c02.kv.radius"></span><code id="tabRadius">2px / 4px</code></div>
+<div class="tabs__kv"><span data-i18n="c02.kv.border"></span><code id="tabBorder">1px solid</code></div>
+<div class="tabs__kv"><span data-i18n="c02.kv.shadow"></span><code id="tabShadow">none</code></div>
+</div>
+<div class="tabs__panel" role="tabpanel" id="tabpanel2" aria-labelledby="tab2" data-panel="2">
+<div class="tabs__kv"><span data-i18n="c02.kv.dur"></span><code id="tabDur">180ms</code></div>
+<div class="tabs__kv"><span data-i18n="c02.kv.curve"></span><code id="tabEase">cubic-bezier(.2,.7,.2,1)</code></div>
+<p style="margin-top:12px" id="tabMotionNote" data-i18n="c02.p3.swiss"></p>
+</div>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c02.desc"></p>
+<div class="comp__bar">
+<div class="comp__tools">
+<div class="fmt" role="group" aria-label="Code format">
+<button class="fmt__btn is-active" type="button" data-fmt="html" aria-pressed="true">HTML</button>
+<button class="fmt__btn" type="button" data-fmt="react" aria-pressed="false">React</button>
+</div>
+<label class="toktoggle" hidden><input type="checkbox" data-tok-toggle checked><span data-i18n="copy.inlineTokens">Inline tokens</span></label>
+</div>
+<button class="btn btn--copy" type="button" data-copy="segmented-tabs">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- 03 Pricing / Billing Toggle (Pro) -->
+<section class="comp" id="c03" data-comp="billing-toggle" data-tier="pro">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">03</span>
+<div>
+<h3 class="comp__title" data-i18n="c03.title"></h3>
+<p class="comp__sub" data-i18n="c03.sub"></p>
+</div>
+</div>
+<span class="tier tier--pro" data-i18n="tier.pro">Pro</span>
+</header>
+<div class="comp__stage">
+<div class="pricing">
+<div class="pricing__top">
+<div class="switch" id="billingSwitch" role="group" aria-label="Billing period">
+<span class="switch__thumb" id="billingThumb" aria-hidden="true"></span>
+<button class="switch__btn is-active" type="button" data-billing="monthly" aria-pressed="true" data-i18n="c03.monthly"></button>
+<button class="switch__btn" type="button" data-billing="yearly" aria-pressed="false" data-i18n="c03.yearly"></button>
+</div>
+<span class="pricing__save" data-i18n="c03.save"></span>
+</div>
+<div class="pricing__price" id="priceLine" aria-live="polite"><span class="pricing__cur" id="priceCurPrefix">$</span><span class="pricing__num" id="priceNum">19</span><span class="pricing__cur" id="priceCurSuffix"></span><span class="pricing__per" id="pricePer"> / mo</span></div>
+<p class="pricing__note" id="priceNote" data-i18n="c03.note.monthly"></p>
+<ul class="pricing__feats">
+<li data-i18n="c03.f1"></li>
+<li data-i18n="c03.f2"></li>
+<li data-i18n="c03.f3"></li>
+</ul>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c03.desc"></p>
+<div class="comp__bar comp__bar--locked">
+<span class="lock-note">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span data-i18n="lock.note">Pro component · live preview only. Snippets ship in the Pro pack.</span>
+</span>
+</div>
+</footer>
+</section>
+<!-- 04 Toast + Undo Stack (Free) -->
+<section class="comp" id="c04" data-comp="toast-stack" data-tier="free">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">04</span>
+<div>
+<h3 class="comp__title" data-i18n="c04.title"></h3>
+<p class="comp__sub" data-i18n="c04.sub"></p>
+</div>
+</div>
+<span class="tier tier--free" data-i18n="tier.free">Free</span>
+</header>
+<div class="comp__stage">
+<div class="c04-row">
+<button class="btn" type="button" id="c04Delete" data-i18n="c04.delete"></button>
+<button class="btn btn--ghost" type="button" id="c04Sync" data-i18n="c04.sync"></button>
+</div>
+<div class="toast toast--sample" id="c04Sample">
+<span class="toast__msg" id="c04SampleMsg" data-i18n="c04.sample"></span>
+<button class="toast__action toast__action--static" type="button" id="c04SampleUndo" data-i18n="c04.undo"></button>
+<button class="toast__close" type="button" id="c04SampleClose" aria-label="Dismiss" data-i18n-aria="c04.dismiss">×</button>
+</div>
+<button class="c04-replay" type="button" id="c04SampleReplay" data-i18n="c04.replay"></button>
+<p class="c04-hint" data-i18n="c04.hint"></p>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c04.desc"></p>
+<div class="comp__bar">
+<div class="comp__tools">
+<div class="fmt" role="group" aria-label="Code format">
+<button class="fmt__btn is-active" type="button" data-fmt="html" aria-pressed="true">HTML</button>
+<button class="fmt__btn" type="button" data-fmt="react" aria-pressed="false">React</button>
+</div>
+<label class="toktoggle" hidden><input type="checkbox" data-tok-toggle checked><span data-i18n="copy.inlineTokens">Inline tokens</span></label>
+</div>
+<button class="btn btn--copy" type="button" data-copy="toast-stack">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- 05 Pipeline / Kanban Mini-Card (Pro) -->
+<section class="comp" id="c05" data-comp="kanban-card" data-tier="pro">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">05</span>
+<div>
+<h3 class="comp__title" data-i18n="c05.title"></h3>
+<p class="comp__sub" data-i18n="c05.sub"></p>
+</div>
+</div>
+<span class="tier tier--pro" data-i18n="tier.pro">Pro</span>
+</header>
+<div class="comp__stage">
+<div class="kanban">
+<div class="kanban__head">
+<span class="kanban__dot"></span><span data-i18n="c05.col"></span><span class="kanban__count">2</span>
+<span class="kanban__hint" data-i18n="c05.hint"></span>
+</div>
+<article class="kcard">
+<button class="kcard__summary" type="button" aria-expanded="true" aria-controls="kdrawer1" id="khead1">
+<span class="kcard__title" data-i18n="c05.c1.title"></span>
+<span class="kcard__tag" data-i18n="c05.c1.tag"></span>
+<span class="kcard__due">D-2</span>
+<svg class="kcard__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="kcard__drawer" id="kdrawer1" role="region" aria-labelledby="khead1">
+<div class="kcard__inner">
+<div class="kcard__body">
+<p class="kcard__desc" data-i18n="c05.c1.body"></p>
+<div class="kcard__checks">
+<label class="kcard__check"><input type="checkbox" checked><span data-i18n="c05.c1.k1"></span></label>
+<label class="kcard__check"><input type="checkbox"><span data-i18n="c05.c1.k2"></span></label>
+<label class="kcard__check"><input type="checkbox"><span data-i18n="c05.c1.k3"></span></label>
+</div>
+<div class="kcard__meta">
+<span><b data-i18n="c05.owner"></b> <span data-i18n="c05.ownerVal"></span></span>
+<span><b data-i18n="c05.due"></b> <span data-i18n="c05.dueVal"></span></span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="kcard">
+<button class="kcard__summary" type="button" aria-expanded="false" aria-controls="kdrawer2" id="khead2">
+<span class="kcard__title" data-i18n="c05.c2.title"></span>
+<span class="kcard__tag" data-i18n="c05.c2.tag"></span>
+<span class="kcard__due">D-5</span>
+<svg class="kcard__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="kcard__drawer" id="kdrawer2" role="region" aria-labelledby="khead2">
+<div class="kcard__inner">
+<div class="kcard__body">
+<p class="kcard__desc" data-i18n="c05.c2.body"></p>
+<div class="kcard__checks">
+<label class="kcard__check"><input type="checkbox"><span data-i18n="c05.c2.k1"></span></label>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c05.desc"></p>
+<div class="comp__bar comp__bar--locked">
+<span class="lock-note">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span data-i18n="lock.note">Pro component · live preview only. Snippets ship in the Pro pack.</span>
+</span>
+</div>
+</footer>
+</section>
+<!-- 06 Authentic Chat / Reply Bubbles (Pro) -->
+<section class="comp" id="c06" data-comp="chat-bubbles" data-tier="pro">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">06</span>
+<div>
+<h3 class="comp__title" data-i18n="c06.title"></h3>
+<p class="comp__sub" data-i18n="c06.sub"></p>
+</div>
+</div>
+<span class="tier tier--pro" data-i18n="tier.pro">Pro</span>
+</header>
+<div class="comp__stage">
+<div class="chat">
+<div class="chat__log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation" data-i18n-aria="c06.log"></div>
+<form class="chat__compose" id="chatForm" autocomplete="off">
+<input class="chat__input" id="chatInput" type="text" placeholder="Message…" data-i18n-placeholder="c06.placeholder" aria-label="Message" data-i18n-aria="c06.placeholder" maxlength="140"/>
+<button class="chat__send" type="submit" aria-label="Send" data-i18n-aria="c06.send">
+<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+</form>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c06.desc"></p>
+<div class="comp__bar comp__bar--locked">
+<span class="lock-note">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span data-i18n="lock.note">Pro component · live preview only. Snippets ship in the Pro pack.</span>
+</span>
+</div>
+</footer>
+</section>
+<!-- 07 Metric Strip + Minimal Bar Sparkline (Free) -->
+<section class="comp" id="c07" data-comp="metric-sparkline" data-tier="free">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">07</span>
+<div>
+<h3 class="comp__title" data-i18n="c07.title"></h3>
+<p class="comp__sub" data-i18n="c07.sub"></p>
+</div>
+</div>
+<span class="tier tier--free" data-i18n="tier.free">Free</span>
+</header>
+<div class="comp__stage">
+<div class="metrics">
+<div class="metrics__strip">
+<div class="metric">
+<span class="metric__label" data-i18n="c07.m1"></span>
+<span class="metric__row"><span class="metric__value">12,480</span><span class="metric__delta" data-tone="up">+8.2%</span></span>
+</div>
+<div class="metric">
+<span class="metric__label" data-i18n="c07.m2"></span>
+<span class="metric__row"><span class="metric__value">3.4%</span><span class="metric__delta" data-tone="down">−0.3%p</span></span>
+</div>
+<div class="metric">
+<span class="metric__label" data-i18n="c07.m3"></span>
+<span class="metric__row"><span class="metric__value">1.2s</span><span class="metric__delta" data-tone="good">−0.2s</span></span>
+</div>
+</div>
+<div class="chart">
+<div class="chart__head"><span class="chart__title" data-i18n="c07.chart"></span><span class="chart__readout" id="chartReadout" aria-live="polite"></span></div>
+<div class="chart__bars" id="chartBars" role="group" aria-label="Daily active users" data-i18n-aria="c07.chart"><span class="chart__avg" style="bottom:74%"></span></div>
+<div class="chart__axis"><span>12.12</span><span>12.25</span></div>
+</div>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c07.desc"></p>
+<div class="comp__bar">
+<div class="comp__tools">
+<div class="fmt" role="group" aria-label="Code format">
+<button class="fmt__btn is-active" type="button" data-fmt="html" aria-pressed="true">HTML</button>
+<button class="fmt__btn" type="button" data-fmt="react" aria-pressed="false">React</button>
+</div>
+<label class="toktoggle" hidden><input type="checkbox" data-tok-toggle checked><span data-i18n="copy.inlineTokens">Inline tokens</span></label>
+</div>
+<button class="btn btn--copy" type="button" data-copy="metric-sparkline">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- 08 Bottom / Side Confirm Sheet (Pro) -->
+<section class="comp" id="c08" data-comp="confirm-sheet" data-tier="pro">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">08</span>
+<div>
+<h3 class="comp__title" data-i18n="c08.title"></h3>
+<p class="comp__sub" data-i18n="c08.sub"></p>
+</div>
+</div>
+<span class="tier tier--pro" data-i18n="tier.pro">Pro</span>
+</header>
+<div class="comp__stage">
+<div class="sheet-stage">
+<div class="sheet-stage__row">
+<span class="sheet-stage__label" data-i18n="c08.channelName">#product-review</span>
+<span class="sheet-stage__value" data-i18n="c08.stage.note"></span>
+</div>
+<button class="btn btn--primary" type="button" id="sheetOpen" data-i18n="c08.trigger"></button>
+<p class="sheet-stage__result" id="sheetResult" aria-live="polite">
+<span class="sheet-stage__check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16"><path d="M3 8.5 6.4 12 13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span><span data-i18n="c08.result"></span><code>ctrl-s.ui/i/7k2m-9xq4</code></span>
+</p>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c08.desc"></p>
+<div class="comp__bar comp__bar--locked">
+<span class="lock-note">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span data-i18n="lock.note">Pro component · live preview only. Snippets ship in the Pro pack.</span>
+</span>
+</div>
+</footer>
+</section>
+<!-- 09 Smart Input with Inline Validation (Pro) -->
+<section class="comp" id="c09" data-comp="smart-input" data-tier="pro">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">09</span>
+<div>
+<h3 class="comp__title" data-i18n="c09.title"></h3>
+<p class="comp__sub" data-i18n="c09.sub"></p>
+</div>
+</div>
+<span class="tier tier--pro" data-i18n="tier.pro">Pro</span>
+</header>
+<div class="comp__stage">
+<div class="smart" id="smart" data-state="neutral">
+<form class="smart__form" id="smartForm" novalidate>
+<label class="smart__label" for="smartEmail" data-i18n="c09.label"></label>
+<div class="smart__field" id="smartField" data-state="neutral">
+<input class="smart__input" id="smartEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@studio.com" aria-describedby="smartHelp" aria-invalid="false"/>
+<span class="smart__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5 6.4 12 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<p class="smart__help" id="smartHelp" aria-live="polite"></p>
+<button class="btn btn--primary smart__submit" id="smartSubmit" type="submit" disabled data-i18n="c09.submit"></button>
+</form>
+<div class="smart__done" role="status">
+<p class="smart__done-msg" data-i18n="c09.sent"></p>
+<button class="smart__again" id="smartAgain" type="button" data-i18n="c09.again"></button>
+</div>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c09.desc"></p>
+<div class="comp__bar comp__bar--locked">
+<span class="lock-note">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span data-i18n="lock.note">Pro component · live preview only. Snippets ship in the Pro pack.</span>
+</span>
+</div>
+</footer>
+</section>
+<!-- 10 Skeleton → Reveal Toggle Card (Free) -->
+<section class="comp" id="c10" data-comp="skeleton-reveal" data-tier="free">
+<header class="comp__head">
+<div class="comp__id">
+<span class="comp__num">10</span>
+<div>
+<h3 class="comp__title" data-i18n="c10.title"></h3>
+<p class="comp__sub" data-i18n="c10.sub"></p>
+</div>
+</div>
+<span class="tier tier--free" data-i18n="tier.free">Free</span>
+</header>
+<div class="comp__stage">
+<div class="reveal">
+<div class="reveal__bar">
+<button class="btn btn--sm btn--ghost" type="button" id="revealBtn" data-i18n="c10.reload"></button>
+<span class="reveal__status" id="revealStatus" aria-live="polite"></span>
+</div>
+<article class="rcard" id="revealCard" data-state="skeleton" aria-busy="true">
+<div class="reveal__skeleton" aria-hidden="true">
+<div class="sk sk--avatar"></div>
+<div class="sk sk--line" style="width:38%"></div>
+<div class="sk sk--title" style="width:72%"></div>
+<div class="sk sk--block"></div>
+<div class="sk sk--line" style="width:92%"></div>
+<div class="sk sk--line" style="width:66%"></div>
+</div>
+<div class="reveal__content">
+<div class="rcard__head">
+<span class="rcard__avatar" aria-hidden="true" data-i18n="c10.initial">S</span>
+<div><div class="rcard__name" data-i18n="c10.name"></div><div class="rcard__time" data-i18n="c10.time"></div></div>
+</div>
+<h3 class="rcard__title" data-i18n="c10.postTitle"></h3>
+<p class="rcard__body" data-i18n="c10.body"></p>
+<div class="rcard__tags">
+<span class="rcard__tag" data-i18n="c10.tag1"></span>
+<span class="rcard__tag" data-i18n="c10.tag2"></span>
+<span class="rcard__tag" data-i18n="c10.tag3"></span>
+</div>
+</div>
+</article>
+</div>
+</div>
+<footer class="comp__foot">
+<p class="comp__desc" data-i18n="c10.desc"></p>
+<div class="comp__bar">
+<div class="comp__tools">
+<div class="fmt" role="group" aria-label="Code format">
+<button class="fmt__btn is-active" type="button" data-fmt="html" aria-pressed="true">HTML</button>
+<button class="fmt__btn" type="button" data-fmt="react" aria-pressed="false">React</button>
+</div>
+<label class="toktoggle" hidden><input type="checkbox" data-tok-toggle checked><span data-i18n="copy.inlineTokens">Inline tokens</span></label>
+</div>
+<button class="btn btn--copy" type="button" data-copy="skeleton-reveal">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+</footer>
+</section>
+</div>
+</section>
+</div>
+<section class="guide view" id="viewGuide" data-view-panel="guide" hidden aria-labelledby="guideTitle">
+<div class="guide__inner">
+<header class="guide__head">
+<div class="guide__head-main">
+<p class="kicker" data-i18n="guide.kicker">GUIDE · FOUR SHORT STEPS</p>
+<h2 class="guide__title" id="guideTitle" tabindex="-1" data-i18n="guide.title">How to use Ctrl+S UI</h2>
+<p class="guide__lead" data-i18n="guide.lead"></p>
+</div>
+<div class="guide__head-actions">
+<button class="btn btn--primary" type="button" id="guideBackBtn" data-i18n="guide.back">Browse components</button>
+</div>
+</header>
+<ol class="steps" id="guideSteps">
+<li class="step" id="guideStep1">
+<div class="step__copy">
+<div class="step__kicker"><span class="step__num">01</span><span data-i18n="guide.step">STEP</span></div>
+<h3 class="step__title" data-i18n="guide.s1.title"></h3>
+<p class="step__body" data-i18n="guide.s1.body"></p>
+</div>
+<div class="step__demo">
+<div class="guide-pick">
+<span class="guide-pick__label" data-i18n="guide.s1.pickLabel">10 parts, five free</span>
+<div class="guide-pick__chips" aria-hidden="true">
+<span>01 Command Palette</span><span>02 Tabs</span><span>03 Pricing</span><span>04 Toast</span><span>05 Kanban</span><span>06 Chat</span><span>07 Metrics</span><span>08 Sheet</span><span>09 Smart Input</span><span>10 Skeleton</span>
+</div>
+</div>
+<button class="btn" type="button" id="guideBrowseBtn" data-i18n="guide.back">Browse components</button>
+</div>
+</li>
+<li class="step" id="guideStep2">
+<div class="step__copy">
+<div class="step__kicker"><span class="step__num">02</span><span data-i18n="guide.step">STEP</span></div>
+<h3 class="step__title" data-i18n="guide.s2.title"></h3>
+<p class="step__body"><span data-i18n="guide.s2.body.a"></span><code>HTML</code><span data-i18n="guide.s2.body.b"></span><code>React</code><span data-i18n="guide.s2.body.c"></span><code>Copy code</code><span data-i18n="guide.s2.body.d"></span></p>
+</div>
+<div class="step__demo">
+<div class="guide-codebox">
+<div class="guide-codebox__bar">
+<span class="guide-codebox__label" data-i18n="guide.s2.codeLabel">sample snippet</span>
+<button class="btn btn--copy btn--sm" type="button" id="guideSampleCopy">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" id="guideSampleCopyLabel" data-i18n="copy.label">Copy code</span>
+</button>
+</div>
+<pre class="guide-code" id="guideSampleCode"><code>&lt;!-- Ctrl+S UI · 01 Command Palette · product · light --&gt;
+&lt;div class="cs-scope"&gt;
+  &lt;button class="cs-palette__item" data-active="true"&gt;New project&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</li>
+<li class="step" id="guideStep3">
+<div class="step__copy">
+<div class="step__kicker"><span class="step__num">03</span><span data-i18n="guide.step">STEP</span></div>
+<h3 class="step__title" data-i18n="guide.s3.title"></h3>
+<p class="step__body"><code>--cs-accent</code><span data-i18n="guide.s3.body.a"></span><code>--cs-font</code><span data-i18n="guide.s3.body.b"></span></p>
+</div>
+<div class="step__demo">
+<div class="minidemo" id="miniDemo">
+<div class="minidemo__bar">
+<span class="minidemo__label" data-i18n="guide.demo.label">Try it live</span>
+<div class="swatches" id="miniSwatches" role="group" aria-label="Accent color" data-i18n-aria="guide.demo.swatches">
+<button class="swatchbtn is-active" type="button" data-accent="#3182F6" aria-pressed="true" aria-label="#3182F6" style="background:#3182F6"></button>
+<button class="swatchbtn" type="button" data-accent="#2563EB" aria-pressed="false" aria-label="#2563EB" style="background:#2563EB"></button>
+<button class="swatchbtn" type="button" data-accent="#0E7A4B" aria-pressed="false" aria-label="#0E7A4B" style="background:#0E7A4B"></button>
+<button class="swatchbtn" type="button" data-accent="#111111" aria-pressed="false" aria-label="#111111" style="background:#111111"></button>
+</div>
+</div>
+<div class="minidemo__card">
+<span class="minidemo__eyebrow" data-i18n="guide.demo.eyebrow">New message</span>
+<p class="minidemo__title" data-i18n="guide.demo.title">One line changes all of it</p>
+<div class="minidemo__row">
+<button class="btn btn--primary btn--sm" type="button" id="miniBtn" data-i18n="guide.demo.btn">Send notice</button>
+<span class="minidemo__meta" id="miniMeta" data-i18n="guide.demo.meta">Just now · default</span>
+</div>
+</div>
+<div class="guide-codebox">
+<div class="guide-codebox__bar">
+<code class="guide-line" id="miniCode">--cs-accent: #3182F6;</code>
+<button class="btn btn--copy btn--sm" type="button" id="miniCopy">
+<span class="btn__label" id="miniCopyLabel" data-i18n="guide.demo.copy">Copy line</span>
+</button>
+</div>
+</div>
+<div class="guide-codebox">
+<div class="guide-codebox__bar">
+<span class="guide-codebox__label" data-i18n="guide.s3.tokensLabel">tokens.css · 2 themes × 2 modes = 4 blocks</span>
+<button class="btn btn--copy btn--sm" type="button" id="tokensCssCopy">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" id="tokensCssCopyLabel" data-i18n="guide.s3.copyTokens">Copy tokens.css</span>
+</button>
+</div>
+<p class="guide-note" data-i18n="guide.s3.tokensNote"></p>
+</div>
+</div>
+</div>
+</li>
+<li class="step" id="guideStep4">
+<div class="step__copy">
+<div class="step__kicker"><span class="step__num">04</span><span data-i18n="guide.step">STEP</span></div>
+<h3 class="step__title" data-i18n="guide.s4.title"></h3>
+<p class="step__body" data-i18n="guide.s4.body"></p>
+</div>
+<div class="step__demo">
+<div class="seg seg--guide" id="guideTabSeg" role="tablist" aria-label="How to connect your AI" data-i18n-aria="guide.s4.tabsLabel">
+<span class="seg__thumb" aria-hidden="true"></span>
+<button class="seg__btn is-active" type="button" role="tab" id="guideTabChat" aria-controls="g4PanelChat" aria-selected="true" data-guide-tab="chat" data-i18n="guide.s4.tab.chat">Web Chat AI</button>
+<button class="seg__btn" type="button" role="tab" id="guideTabMcp" aria-controls="g4PanelMcp" aria-selected="false" tabindex="-1" data-guide-tab="mcp" data-i18n="guide.s4.tab.mcp">MCP Coding Tools</button>
+</div>
+<div class="guide-tabpanel" id="g4PanelChat" role="tabpanel" aria-labelledby="guideTabChat">
+<div class="guide-codebox">
+<div class="guide-codebox__bar">
+<span class="guide-codebox__label" data-i18n="guide.s4.chatLabel">Paste into ChatGPT · Claude</span>
+<button class="btn btn--copy btn--sm" type="button" id="promptCopy">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" id="promptCopyLabel" data-i18n="guide.s4.copyPrompt">Copy prompt</span>
+</button>
+</div>
+<pre class="guide-code" id="promptCode"><code data-i18n="guide.s4.prompt">Make a button for my page in this style.</code></pre>
+</div>
+<p class="guide-note" data-i18n="guide.s4.chatNote"></p>
+</div>
+<div class="guide-tabpanel" id="g4PanelMcp" role="tabpanel" aria-labelledby="guideTabMcp" hidden>
+<div class="guide-codebox">
+<div class="guide-codebox__bar">
+<span class="guide-codebox__label">mcp.json · Cursor / Claude Desktop</span>
+<button class="btn btn--copy btn--sm" type="button" id="mcpCopy">
+<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span class="btn__label" id="mcpCopyLabel" data-i18n="guide.copy">Copy</span>
+</button>
+</div>
+<pre class="guide-code" id="mcpCode"><code>{
+  "mcpServers": { "ctrl-s-ui": { "command": "node", "args": ["/path/to/ctrl-s-ui/mcp-server/server.mjs"] } }
+}</code></pre>
+</div>
+<p class="guide-note" data-i18n="guide.s4.note"></p>
+</div>
+</div>
+</li>
+</ol>
+<section class="presets" id="presets" aria-labelledby="presetsTitle">
+<header class="presets__head">
+<p class="kicker" data-i18n="presets.kicker">DESIGN SYSTEM INTELLIGENCE · 6 INDUSTRY PRESETS</p>
+<h3 class="presets__title" id="presetsTitle" data-i18n="presets.title">Start from an industry preset</h3>
+<p class="presets__lead" data-i18n="presets.lead"></p>
+</header>
+<div class="presets__grid" id="presetsGrid"></div>
+</section>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer__inner">
+<div>
+<div class="footer__brand"><span class="brand__mark" aria-hidden="true">S</span>Ctrl+S UI</div>
+<p data-i18n="footer.note"></p>
+</div>
+<p data-i18n="footer.rule"></p>
+</div>
+</footer>
+<!-- overlays -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden></div>
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" tabindex="-1">
+<span class="sheet__handle" aria-hidden="true"></span>
+<span class="sheet__eyebrow" data-i18n="c08.eyebrow">Invite link</span>
+<h2 class="sheet__title" id="sheetTitle" data-i18n="c08.sheet.title">Create an invite link?</h2>
+<p class="sheet__body" data-i18n="c08.sheet.body"></p>
+<dl class="sheet__rows">
+<div class="sheet__row"><dt data-i18n="c08.row.channel">Channel</dt><dd data-i18n="c08.channelName">#product-review</dd></div>
+<div class="sheet__row"><dt data-i18n="c08.row.access">Access</dt><dd data-i18n="c08.row.accessVal">View only</dd></div>
+<div class="sheet__row"><dt data-i18n="c08.row.expiry">Expiry</dt><dd data-i18n="c08.row.expiryVal">Auto-expires in 7 days</dd></div>
+</dl>
+<p class="sheet__note" data-i18n="c08.sheet.note"></p>
+<div class="sheet__actions">
+<button class="btn" id="sheetCancel" type="button" data-i18n="c08.cancel">Cancel</button>
+<button class="btn btn--primary" id="sheetConfirm" type="button" data-i18n="c08.confirm">Create link</button>
+</div>
+</aside>
+<div class="copyfallback-backdrop" id="copyFallbackBackdrop" hidden></div>
+<div class="copyfallback" id="copyFallback" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle" hidden>
+<p class="copyfallback__eyebrow" data-i18n="copy.fallback.eyebrow">MANUAL COPY</p>
+<h2 class="copyfallback__title" id="copyFallbackTitle" data-i18n="copy.fallback.title">Automatic copy is blocked here</h2>
+<textarea class="copyfallback__text" id="copyFallbackText" readonly spellcheck="false" aria-label="Text to copy" data-i18n-aria="copy.fallback.label"></textarea>
+<p class="copyfallback__hint" id="copyFallbackHint" data-i18n="copy.fallback.hint">The full text is selected. Press ⌘C / Ctrl+C, or long-press to copy.</p>
+<div class="copyfallback__actions">
+<button class="btn" id="copyFallbackRetry" type="button" data-i18n="copy.fallback.retry">Try again</button>
+<button class="btn btn--primary" id="copyFallbackClose" type="button" data-i18n="copy.fallback.close">Close</button>
+</div>
+</div>
+<div class="newproj-backdrop" id="newProjBackdrop" hidden></div>
+<div class="newproj" id="newProj" role="dialog" aria-modal="true" aria-labelledby="newProjTitle" hidden>
+<p class="newproj__eyebrow" data-i18n="np.eyebrow">NEW PROJECT</p>
+<h2 class="newproj__title" id="newProjTitle" data-i18n="np.title">New project</h2>
+<form class="newproj__form" id="newProjForm" novalidate>
+<label class="newproj__label" for="newProjName" data-i18n="np.label">Project name</label>
+<input class="newproj__input" id="newProjName" name="project" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="e.g. Onboarding redesign" data-i18n-placeholder="np.placeholder"/>
+<div class="newproj__actions">
+<button class="btn" type="button" id="newProjCancel" data-i18n="np.cancel">Cancel</button>
+<button class="btn btn--primary" type="submit" id="newProjCreate" disabled data-i18n="np.create">Create</button>
+</div>
+</form>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+<div class="sr-only" id="liveRegion" aria-live="polite"></div>
+<script id="registry-data">window.__CS_REGISTRY_URL__ = "assets/registry.json?v=0.2.0";</script>
+<script id="app-js" src="assets/app.js?v=0.2.0"></script>
+</body>
+</html>
